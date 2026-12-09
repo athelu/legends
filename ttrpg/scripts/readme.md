@@ -11,7 +11,7 @@ Updated combat simulator for D8 TTRPG with **Simple Weave mechanics** and suppor
 1. **Simple Weave Support**
    - Fire Burst: 2 Energy, touch range, doesn't provoke opportunity attacks
    - Fire Bolt: 3 Energy, 30ft range, PROVOKES opportunity attacks
-   - Correct DR application (half DR for energy damage)
+   - Correct DR application (half DR for energy damage and Margin 2+ weapon hits)
 
 2. **Character Class System**
    - Command-line parameter to choose Wizard or Fighter
@@ -176,12 +176,13 @@ Encounter            Result     Rounds   PC HP           Dmg Dealt
 
 Damage:
 - Margin 0: Tiebreaker - compare modified dice totals (after luck). Lower roll wins.
-  If attacker wins: Base weapon damage. If defender wins or perfect tie: No damage.
+  If attacker wins: Margin 1 damage (base weapon damage + damage attribute, minus full DR). If defender wins or perfect tie: No damage.
   (Note: Simulated combat doesn't include luck spending, so uses original rolls)
-- Margin 1: Base weapon damage
-- Margin 2+: Base weapon damage + Strength modifier
+- Margin 1: Base weapon damage + Strength, minus full DR
+- Margin 2: Same damage, but DR is halved (round up)
+- Margin 3+: Same damage, DR halved (round up), plus a condition (condition effects aren't simulated)
 
-DR: Full DR applies to physical damage
+Hits deal at least 1 damage after DR. Full DR applies on Margin 1; half DR applies on Margins 2+.
 ```
 
 **Multiple Action Penalty**
@@ -222,10 +223,10 @@ DR: Full DR applies to physical damage
 - **Strengths:**
   - Higher HP pool (32 vs 24)
   - Better melee combat (Agil 3 + Melee 3 vs Agil 3 + Melee 0)
-  - Strength bonus on Margin 2+ hits
+  - Strength bonus applies on all hits; Margin 2+ halves DR
   
 - **Weaknesses:**
-  - Subject to full DR (vs half DR for wizard spells)
+  - Faces full DR on Margin 1 hits; Margin 2+ hits halve DR (wizard spells use energy DR)
   - No ranged options (must stay in melee)
   - Multiple action penalties hurt later attacks
 

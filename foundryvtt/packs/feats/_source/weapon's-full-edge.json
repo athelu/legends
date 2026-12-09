@@ -21,7 +21,7 @@
       "tier": 0,
       "other": ""
     },
-    "benefits": "<p>When you use a [Two-Handed] weapon's [Alternate-Strike], it deals the same base damage as the weapon's primary damage value. Strength still applies on Margin 2 as normal.</p>",
+    "benefits": "<p>When you use a [Two-Handed] weapon's [Alternate-Strike], it deals the same base damage as the weapon's primary damage value. Strength still applies to damage as normal.</p>",
     "usageType": "passive",
     "usage": {
       "mode": "passive",

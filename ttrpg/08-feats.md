@@ -130,7 +130,7 @@ condition.immunity conditionName=Surprised
 **Usage:** Passive
 **Keyword:** [General]
 **Description:** Your body stopped complaining about carrying extra weight a long time ago.
-**Benefit:** Your encumbrance thresholds use Strength × 12 for Encumbered and Strength × 18 for Heavily Encumbered instead of the standard multiples. You ignore the dice penalties from the Encumbered condition entirely. Heavily Encumbered still reduces your speed but does not add to your dice.
+**Benefit:** Your encumbrance thresholds use Strength × 15 for Encumbered and Strength × 22 for Heavily Encumbered instead of the standard multiples. You ignore the dice penalties from the Encumbered condition entirely. Heavily Encumbered still reduces your speed but does not add to your dice.
 
 #### Beast Whisperer
 **Prerequisites:** Wis 4, Wilderness 5
@@ -600,7 +600,7 @@ roll.modifier rollType=skill value=-1 applyTo=both target=chosen
 **Benefit:** Before making a melee attack, declare one of the following techniques. The technique replaces the standard margin result for that attack. Standard margin damage applies unless the technique specifies otherwise. On Margin 3, you may still apply a condition in addition to the technique effect:
 - **Unbalancing Strike:** On Margin 1+, target makes a Reflex save (opposed by your attack roll). On failure, target is Disoriented until end of their next turn. On Margin 2+, target is also pushed 5 feet in a direction of your choice.
 - **Pinning Blow:** On Margin 1+, target's movement speed is reduced by 10 feet until end of their next turn. On Margin 2+, target cannot take [Move] actions until end of their next turn.
-- **Measured Strike:** On Margin 1, deal base damage + Strength (as if Margin 2). On Margin 2+, deal base damage + Strength × 2. This technique is purely about extracting maximum damage from controlled execution.
+- **Measured Strike:** On Margin 1, deal normal damage (base weapon damage + Strength). On Margin 2+, deal base weapon damage + Strength × 2; the target's DR is halved as normal. On Margin 3+, you may still apply a condition.
 - **Open the Guard:** On Margin 1+, the next attack against this target before the start of your next turn subtracts 1 from both attack dice. On Margin 2+, the next two attacks benefit from this.
 
 #### Exploit Vulnerability
@@ -1754,7 +1754,7 @@ roll.modifier rollType=attack value=-1 applyTo=both when=belowHalfHP
 **Usage:** Passive
 **Keyword:** [Combat], [Two-Handed]
 **Description:** The best blunt weapon is the one they are not expecting.
-**Benefit:** When you use a [Two-Handed] weapon's [Alternate-Strike], it deals the same base damage as the weapon's primary damage value. Strength still applies on Margin 2 as normal.
+**Benefit:** When you use a [Two-Handed] weapon's [Alternate-Strike], it deals the same base damage as the weapon's primary damage value. Strength still applies to damage as normal.
 
 #### Whirlwind Strike
 **Prerequisites:** Str or Agil 6, Melee 6

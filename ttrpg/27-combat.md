@@ -16,10 +16,11 @@ If the Margin of success is exactly 0, then you apply the tiebreaker rules. You 
 If there is still a tie after totaling the dice rolls then the defender wins.
 
 ### Melee Damage
-Attacks in Legends do a base amount of damage that can be increased based upon the Margin of successes achieved in the skill roll.
-- **Margin 1:** Base weapon damage. The target suffers damage equal to the damage listed for the weapon.
-- **Margin 2:** Base weapon damage + Strength. The target suffers damage equal to the damage listed for the weapon plus the attackers Strength score.
-- **Margin 3:** Base weapon damage + Strength + Condition The target suffers damage equal to the damage listed for the weapon plus the attackers Strength score and the attacker may apply an applicable condition. (prone, disarmed, bleed etc).
+Natural and manufactured melee weapons deal damage based on the attack's Margin. A successful weapon hit deals at least 1 damage after DR.
+- **Margin 1:** Base weapon damage + Strength, minus the target's full DR.
+- **Margin 2:** The same damage, but the target's DR is halved (round up).
+- **Margin 3+:** The same damage, DR halved (round up), plus an applicable condition (such as Prone, Disarmed, or Bleeding).
+
 
 ## Ranged Attack
 A ranged  attack in Legends is any offensive action that would deal damage or apply an effect to a target using a ranged or thrown weapon.
@@ -34,25 +35,25 @@ The attacker reduces their success totals for every success that the defender ac
 Unlike melee combat, the number of successes required to hit a target with a ranged attack depends upon the range. The Margin of success is compared to the range requirements.
 
 ### Short range
-Short range is defined as the distance in the first range increment for the weapon. 
-- **Margin 1:** Base weapon damage. The target suffers damage equal to the damage listed for the weapon.
-- **Margin 2:** Base weapon damage + Dexterity. The target suffers damage equal to the damage listed for the weapon plus the attackers Dexterity score.
-- **Margin 3:** Base weapon damage + Dexterity + Condition The target suffers damage equal to the damage listed for the weapon plus the attackers Dexterity score and the attacker may apply an applicable condition. (prone, disarmed, bleed etc).
+Short range is any distance up to and including the weapon's first range increment.
+- **Margin 1:** Base weapon damage + Dexterity, minus the target's full DR.
+- **Margin 2:** The same damage, but the target's DR is halved (round up).
+- **Margin 3+:** The same damage, DR halved (round up), plus an applicable condition (such as Prone, Disarmed, or Bleeding).
 
 ### Medium range
-Medium range is defined as the distance above the first range increment but below the third range increment.
+Medium range is above the first increment and up to and including the second increment. If the weapon has no second increment, medium-range attacks are not possible.
 - **Margin 1:** Attack misses.
-- **Margin 2:** Base weapon damage + Dexterity. The target suffers damage equal to the damage listed for the weapon plus the attackers Dexterity score.
-- **Margin 3:** Base weapon damage + Dexterity + Condition The target suffers damage equal to the damage listed for the weapon plus the attackers Dexterity score and the attacker may apply an applicable condition. (prone, disarmed, bleed etc).
+- **Margin 2:** Base weapon damage + Dexterity, minus the target's full DR.
+- **Margin 3+:** The same damage, but the target's DR is halved (round up).
 
 ### Long range
-Long range is defined as the distance above the second range increment up to the value of  the third range increment. If no third increment is listed then long range attacks are not possible with the chosen weapon. Long range Attacks are more difficult and the ranged attack roll is modified as follows:
+Long range is above the second increment and up to and including the third increment. If the weapon has no third increment, long-range attacks are not possible. Long-range attacks are more difficult:
 
 **Add 1 to both attack die results**
 
 - **Margin 1:** Attack misses
-- **Margin 2:** Base weapon damage + Dexterity. The target suffers damage equal to the damage listed for the weapon plus the attackers Dexterity score.
-- **Margin 3:** Base weapon damage + Dexterity + Condition The target suffers damage equal to the damage listed for the weapon plus the attackers Dexterity score and the attacker may apply an applicable condition. (prone, disarmed, bleed etc).
+- **Margin 2:** Base weapon damage + Dexterity, minus the target's full DR.
+- **Margin 3+:** The same damage, but the target's DR is halved (round up).
 
 ## Flanking (Optional Rule):
 When you and an ally are on opposite sides of an enemy (with both in melee reach), both you and your ally subtract 1 from both dice when making attacks. The enemy must be no more than one size larger than you.
@@ -164,20 +165,19 @@ Combat maneuvers may be attempted by any character trained in Melee combat that 
 
 ### Called Shot
 You attempt to strike a weak spot or specific area of the target. Add 1 to both attack die results
-- **Margin 1:** if Margin 1 would normally apply damage, then apply base damage.
+- **Margin 1:** Apply normal Margin 1 damage.
 - **Margin 2:** Apply damage as normal for the Margin of success, but choose from the following bonuses:
-    - Half DR
     - Apply specific condition (GM Discretion)
 - **Requirements:** Agility or Dexterity 4
 
 ### Disarm
 You use your attack to strike the weapon or hand of the target in a way to make them drop their equipped weapon. Make a normal combat check.
-- **Margin 1:** if Margin 1 would normally apply damage, then apply base damage.
+- **Margin 1:** Apply normal Margin 1 damage.
 - **Margin 2:** Apply damage as normal for the Margin of success, and the target drops an equipped weapon of the attacker's choice.
 
 ### Trip
 You use your attack to strike the target in a way to make them lose their balance and fall. Make a normal combat check.
-- **Margin 1:** if Margin 1 would normally apply damage, then apply base damage.
+- **Margin 1:** Apply normal Margin 1 damage.
 - **Margin 2:** Apply damage as normal for the Margin of success, and the target gains the prone condition
 
 ### Two-Weapon Fighting
@@ -442,3 +442,45 @@ Clear water provides normal visibility to a range of 60 feet. Murky, dark, or di
 ### Aquatic Creatures and Combat
 Creatures with a designated swim speed do not suffer the standard underwater combat penalties. They attack and move normally and treat the environment as their native terrain.
 Aquatic creatures without a walk speed are subject to the reverse on dry land: they move at half speed, and add 1 to both attack dice as they struggle with gravity and the absence of buoyancy.
+
+
+## Objects and Structural Breaches
+
+These rules apply when damage to an object or barrier matters. An unattended object makes no defense roll. An object held or worn by a creature is not unattended; the GM determines how it can be targeted, and these rules do not bypass the creature's defense.
+
+### Attacking an Object
+
+Make the appropriate weapon attack roll. An attack against an unattended object has no defender successes to subtract and no opposed-roll tiebreaker. At melee or short range, 0 successes misses. Successes follow the standard margin of success rules EXCEPT the DR reduction.
+
+Use the DR for the attack's actual damage type. Appropriate successful weapon attacks deal at least 1 damage after DR; an unsuitable attack cannot damage the object and does not benefit from this minimum. Damage accumulates on the targeted object or section. For energy damage without a specified material DR, use the material's highest listed DR, ignoring the usual DR reduction. An effect that targets only creatures does not gain the ability to target objects.
+
+The attack must be capable of damaging the material in a way that advances the intended breach. A cutting weapon can sever rope or chop wood; a heavy hammer or pick can break masonry; and a suitable metalworking tool or powerful siege attack can break steel. An arrow or dagger cannot make a passable opening in a stone wall, and a sword cannot chop through a ship's hull. Such attacks deal no structural damage, even on a hit. The GM decides uncertain cases based on the tool, target, and intended result; piercing a small hole is not the same as making a passable breach.
+
+### Material Durability
+
+DR is listed as Slashing / Piercing / Bludgeoning. Structural HP represents the work needed to make one usable breach, not the HP of every piece of material in the entire section. Thickness is measured through the barrier in the direction of the attack.
+
+| Material or object | Reference thickness or size | DR (S / P / B) | HP |
+|---|---|---:|---:|
+| Rope | One 1-inch-diameter rope | 0 / 0 / 1 | 4 |
+| Cloth or canvas | One layer, up to 10 feet across | 0 / 0 / 1 | 4 |
+| Leather or hide | 1/4 inch | 1 / 1 / 2 | 8 |
+| Glass window pane | 1/8 inch | 1 / 1 / 1 | 2 |
+| Thick glass or crystal | 1 inch | 1 / 1 / 1 | 16 |
+| Wooden planks or door | 1 inch | 2 / 3 / 3 | 32 |
+| Ironbound wood or ship's hull | 4 inches | 4 / 4 / 4 | 128 |
+| Ice | 12 inches | 6 / 6 / 5 | 96 |
+| Brick or masonry | 6 inches | 8 / 8 / 6 | 80 |
+| Natural stone | 6 inches | 8 / 8 / 6 | 80 |
+| Iron bar | One 1-inch-diameter bar | 9 / 8 / 6 | 64 |
+| Iron or plate steel | 1/8 inch | 9 / 8 / 6 | 64 |
+
+For a different thickness of the same construction, multiply its reference HP by actual thickness divided by reference thickness, rounding up. DR does not change with thickness. For rope and bars, use diameter in place of thickness. A layered or reinforced construction uses its own table entry, not the sum of its components; the GM chooses an appropriate entry for unlisted constructions. These values assume ordinary, sound material. An effect or creature ability with its own object HP or DR uses its stated values instead.
+
+Divide a wall, hull, or other large barrier into sections up to 10 feet wide and 10 feet high. Each section has the listed HP independently, including a partial section. Reducing a section to 0 HP makes one opening up to 5 feet wide and 5 feet high in that section; it does not remove the entire section.  Damage does not carry into other sections, objects, or creatures. Creating another opening requires attacking a different section; widening an existing opening is at the GM's discretion.
+
+A breach removes full cover only through the opening. It does not automatically collapse the rest of a structure. A hull breach below the waterline admits water, but a single section's HP is not the vessel's total HP and does not by itself determine when the vessel sinks. The GM determines flooding, repairs, and structural collapse from the circumstances or uses specific vessel rules when available.
+
+### Forcing an Opening
+
+An accessible weak latch, hinge, unsecured closure, or already weakened barrier may be forced with a Strength + Might [Interact] action instead of destroying its material. The GM decides whether the fitting is vulnerable to the attempt and whether it is an Easy task or Hard task. Success opens or dislodges the closure without reducing the barrier's HP. A sound, secured, or reinforced barrier cannot be bypassed this way unless the GM identifies an accessible vulnerable point; attack its material or find another approach.

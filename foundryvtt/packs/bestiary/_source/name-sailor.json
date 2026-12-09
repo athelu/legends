@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>Deckhands, riggers, navigators, and ordinary crew who know how to keep a vessel moving when the weather turns foul. Sailors are not necessarily soldiers, but shipboard labor builds balance, endurance, and a practical instinct for danger.</p>"
+      "value": "<p>A weathered human in salt-stained work clothes and sturdy deck boots, with rope-callused hands and wind-roughened skin.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -70,30 +70,30 @@
       "value": 0.5
     },
     "skills": {
+      "arcane": 0,
+      "religion": 0,
       "persuasion": 0,
-      "athletics": 3,
-      "perception": 3,
-      "history": 0,
-      "devices": 3,
-      "language": 0,
-      "wilderness": 3,
+      "stealth": 0,
       "intimidate": 0,
+      "wilderness": 3,
+      "deception": 0,
+      "writing": 0,
+      "language": 0,
+      "history": 0,
       "thievery": 0,
+      "perception": 3,
+      "rangedCombat": 2,
+      "acrobatics": 3,
+      "devices": 3,
       "perform": 0,
       "empathy": 0,
-      "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 0,
-      "religion": 0,
-      "rangedCombat": 2,
       "investigate": 0,
+      "medicine": 0,
+      "athletics": 3,
       "society": 3,
+      "might": 0,
       "meleeCombat": 3,
-      "acrobatics": 3,
-      "stealth": 0
+      "craft": 0
     },
     "size": "medium",
     "speed": {
@@ -115,31 +115,31 @@
       "local (region-dependent)"
     ],
     "sensesNotes": "Normal",
-    "tactics": "Sailors fight as a crew. They use the rail, rigging, and narrow decks to limit enemy movement, throw daggers before closing, and shove enemies toward the water. They avoid prolonged fights against trained soldiers and retreat toward their ship when separated from the crew.",
+    "tactics": "Sailors fight as a crew. They use the rail, rigging, and narrow decks to limit enemy movement, throw daggers before closing, and shove enemies toward the water. They avoid prolonged fights against trained soldiers and retreat toward their ship when separated from the crew.\n\nDeckhands, riggers, navigators, and ordinary crew who know how to keep a vessel moving when the weather turns foul. Sailors are not necessarily soldiers, but shipboard labor builds balance, endurance, and a practical instinct for danger.",
     "attacksNotes": "<p>Scimitar [Combat]: Melee attack (Agil 7 + Melee Combat 3), Reach: 5 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 10 damage (6 + 4 Str)</li>\n<li><strong>Margin 2:</strong> 10 damage, DR halved (round up)</li>\n</ul>\n<p>Thrown Dagger [Combat]: Ranged attack (Dex 6 + Ranged Combat 2), Range: 30/60 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 10 damage (4 + 6 Dex)</li>\n<li><strong>Margin 2:</strong> 10 damage, DR halved (round up)</li>\n</ul>",
-    "specialAbilitiesNotes": "<h4>Feats</h4>\n<p>Starting Feats: Quick Draw, Fast Healer, Forager Purchased Feats: None (0 at TR 1/2)</p>",
+    "specialAbilitiesNotes": "<h4>Feats</h4>\n<p>Quick Draw: Once per turn you may draw or stow a weapon as a [Free] action. Fast Healer: Short rest: gain +Con HP; long rest: gain double HP. Forager: Find food and water for 6 people per day. With a Survival (hard) success: find medicinal herbs worth 1d8 × 5 gp. Purchased Feats: None (0 at TR 1/2)</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "energyPool": {
         "value": 0,

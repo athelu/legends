@@ -8,6 +8,13 @@ import { rollD8Check, showRollDialog, showSkillCheckDialog, forceRerollAttackDie
 import * as featEffects from './feat-effects.mjs';
 import * as reactions from './reactions.mjs';
 
+export function capBestiaryWeaponDamage(attacker, damage) {
+  const cap = Number(attacker.system?.weaponDamageCap);
+  return attacker.type === 'npc' && Number.isFinite(cap) && cap > 0
+    ? Math.min(damage, cap)
+    : damage;
+}
+
 /**
  * Roll a weapon attack with targeting support
  * @param {Actor} actor - The attacking actor
@@ -259,6 +266,9 @@ async function showAttackModeDialog(weapon, attackModes) {
  * @param {Token} target - The targeted token (or null)
  */
 export async function executeWeaponAttack(actor, weapon, attackMode, target) {
+  const rangeContext = getWeaponAttackRange(actor, attackMode, target);
+  if (rangeContext?.error) return;
+
   // Show attack options dialog for weapon properties
   const attackConfig = await showAttackOptionsDialog(actor, weapon, attackMode);
   
@@ -302,6 +312,8 @@ export async function executeWeaponAttack(actor, weapon, attackMode, target) {
   const weaponAttackPenalty = Number(weapon.system?.attackPenalty ?? 0);
   defaultModifier -= weaponAttackBonus;
   defaultModifier += weaponAttackPenalty;
+  const longRangePenalty = rangeContext?.band === 'long'
+    && !featEffects.hasFeat(actor, 'Master Archer') ? 1 : 0;
 
   // Layer 4: conditional bonuses (e.g. "+1 vs beasts") based on targeted token's creature type
   const targetCreatureType = target?.actor?.system?.creatureType ?? null;
@@ -330,6 +342,8 @@ export async function executeWeaponAttack(actor, weapon, attackMode, target) {
     modifier: defaultModifier,
     defaultApplyToAttr,
     defaultApplyToSkill,
+    additionalAttrModifier: longRangePenalty,
+    additionalSkillModifier: longRangePenalty,
     fortune: defaultFortune,
     misfortune: defaultMisfortune,
   };
@@ -346,6 +360,9 @@ export async function executeWeaponAttack(actor, weapon, attackMode, target) {
     defaultModifier: rollData.modifier || 0,
     defaultApplyToAttr: rollData.defaultApplyToAttr ?? defaultApplyToAttr,
     defaultApplyToSkill: rollData.defaultApplyToSkill ?? defaultApplyToSkill,
+    additionalAttrModifier: rollData.additionalAttrModifier ?? longRangePenalty,
+    additionalSkillModifier: rollData.additionalSkillModifier ?? longRangePenalty,
+    modifierNote: longRangePenalty ? 'Long-range penalty: +1 to both attack dice.' : '',
     defaultFortune: rollData.fortune || 0,
     defaultMisfortune: rollData.misfortune || 0,
     onRollComplete: async (rollResult) => {
@@ -359,6 +376,7 @@ export async function executeWeaponAttack(actor, weapon, attackMode, target) {
         attackMode: attackMode,
         attackConfig: attackConfig, // Pass the config
         target: target,
+        rangeBand: rangeContext?.band ?? null,
         rollResult: rollResult,
         skillKey: skillKey,
         attrKey: attackConfig.damageAttr, // Use configured damage attribute
@@ -366,6 +384,58 @@ export async function executeWeaponAttack(actor, weapon, attackMode, target) {
       });
     }
   });
+}
+
+function getWeaponAttackRange(actor, attackMode, target) {
+  if (!['ranged', 'thrown'].includes(attackMode.type) || !target) return null;
+
+  const targetToken = target.actor
+    ? target
+    : canvas.tokens.placeables.find(token => token.actor?.id === target.id);
+  const attackerToken = canvas.tokens.controlled.find(token => token.actor?.id === actor.id)
+    ?? actor.getActiveTokens().find(token => token.document.parent?.id === canvas.scene?.id);
+
+  if (!attackerToken || !targetToken) {
+    ui.notifications.error('Could not measure ranged attack distance. Select an active attacker and target token.');
+    return { error: true };
+  }
+  if (typeof canvas.grid?.measurePath !== 'function') {
+    ui.notifications.error('Could not measure ranged attack distance because the scene grid is unavailable.');
+    return { error: true };
+  }
+
+  let distance;
+  try {
+    distance = canvas.grid.measurePath([
+      { x: attackerToken.x + (attackerToken.w ?? attackerToken.width ?? 0) / 2, y: attackerToken.y + (attackerToken.h ?? attackerToken.height ?? 0) / 2 },
+      { x: targetToken.x + (targetToken.w ?? targetToken.width ?? 0) / 2, y: targetToken.y + (targetToken.h ?? targetToken.height ?? 0) / 2 },
+    ]).distance;
+  } catch (error) {
+    console.error('Legends | Failed to measure ranged attack distance:', error);
+    ui.notifications.error('Could not measure ranged attack distance.');
+    return { error: true };
+  }
+
+  if (!Number.isFinite(distance)) {
+    ui.notifications.error('Could not measure ranged attack distance.');
+    return { error: true };
+  }
+
+  const range = attackMode.range ?? {};
+  const shortRange = Number(range.normal) || 0;
+  const mediumRange = Number(range.medium) || 0;
+  const longRange = Number(range.long) || 0;
+
+  if (shortRange <= 0) {
+    ui.notifications.error(`${attackMode.name ?? 'This weapon'} has no short-range increment configured.`);
+    return { error: true };
+  }
+  if (distance <= shortRange) return { band: 'short', distance };
+  if (mediumRange > shortRange && distance <= mediumRange) return { band: 'medium', distance };
+  if (longRange > mediumRange && distance <= longRange) return { band: 'long', distance };
+
+  ui.notifications.warn(`${attackMode.name ?? 'This weapon'} is out of range at ${distance} ft.`);
+  return { error: true };
 }
 
 /**
@@ -379,6 +449,7 @@ async function createAttackChatCard(options) {
     attackMode,
     attackConfig,
     target,
+    rangeBand,
     rollResult,
     skillKey,
     attrKey,
@@ -438,6 +509,7 @@ async function createAttackChatCard(options) {
         weaponId: weapon.id,
         attackMode: attackMode,
         targetId: target?.actor?.id,  // FIXED: Use actor ID, not token ID
+        rangeBand,
         attackSuccesses: rollResult.successes,
         baseDamage: attackConfig.damageBase,
         damageType: attackConfig.damageType,
@@ -818,14 +890,21 @@ async function calculateDamage(attackData, attackMessageId, defenseRollMessage, 
     console.error("Missing actors:", { attacker, defender, attackData });
     return;
   }
+  const usesPhysicalDR = ['slashing', 'piercing', 'bludgeoning'].includes(attackData.damageType);
+  const isRangedAttack = ['ranged', 'thrown'].includes(attackData.attackMode?.type);
+  const rangeBand = isRangedAttack ? (attackData.rangeBand ?? 'short') : null;
+  const minimumHitMargin = isRangedAttack && rangeBand !== 'short' ? 2 : 1;
+  const halfDRMargin = isRangedAttack && rangeBand !== 'short' ? 3 : 2;
+  const conditionMargin = isRangedAttack && rangeBand !== 'short' ? Infinity : 3;
   
   let damageAmount = 0;
   let damageDescription = '';
   let tiebreakerNote = '';
+  let damageMargin = margin;
 
   // Shield reactions trigger only after the attack is confirmed to hit.
   let activeShieldEffect = attackData._shieldEffect ?? shieldEffect ?? null;
-  if (margin >= 1 && !activeShieldEffect) {
+  if (margin >= minimumHitMargin && !activeShieldEffect) {
     activeShieldEffect = await promptShieldReactionIfAvailable(defender, attackData, margin);
   }
 
@@ -838,6 +917,7 @@ async function calculateDamage(attackData, attackMessageId, defenseRollMessage, 
       attackRollData = refreshedMessage.flags.legends.rollData;
     }
   }
+  damageMargin = margin;
   
   if (margin < 0) {
     // Defender wins
@@ -853,9 +933,15 @@ async function calculateDamage(attackData, attackMessageId, defenseRollMessage, 
         // Attacker wins tiebreaker (rolled lower)
         damageDescription = 'Tied successes, but attacker rolled lower total and wins!';
         tiebreakerNote = ` (Attacker: ${attackTotal}, Defender: ${defenseTotal})`;
-        // Treat as margin 1 for damage
-        damageAmount = attackData.baseDamage;
-        damageDescription = `${damageAmount} ${attackData.damageType} damage (tied, attacker wins on lower roll)`;
+        damageMargin = 1;
+        const attrValue = Number(attacker.system.attributesEffective?.[attackData.damageAttr]
+          ?? attacker.system.attributes?.[attackData.damageAttr]?.value ?? 0);
+        if (minimumHitMargin === 1) {
+          damageAmount = attackData.baseDamage + attrValue;
+          damageDescription = `${damageAmount} ${attackData.damageType} damage (base ${attackData.baseDamage} + ${attrValue} ${attackData.damageAttr}; Margin 1${usesPhysicalDR ? ', full target DR' : ''})`;
+        } else {
+          damageDescription = `Margin 1 misses at ${rangeBand} range.`;
+        }
       } else if (defenseTotal < attackTotal) {
         // Defender wins tiebreaker (rolled lower)
         damageDescription = 'Tied successes, but defender rolled lower total and wins!';
@@ -869,21 +955,32 @@ async function calculateDamage(attackData, attackMessageId, defenseRollMessage, 
       // Can't apply tiebreaker (no roll data), default to defender wins
       damageDescription = 'Tie - Defender wins! No damage.';
     }
-  } else if (margin === 1) {
-    // Base damage only
-    damageAmount = attackData.baseDamage;
-    damageDescription = `${damageAmount} ${attackData.damageType} damage (base)`;
-  } else {
-    // Base damage + attribute modifier (use effective value with bonuses)
-    const attrValue = attacker.system.attributesEffective?.[attackData.damageAttr] ?? attacker.system.attributes[attackData.damageAttr].value;
-    damageAmount = attackData.baseDamage + attrValue;
-    damageDescription = `${damageAmount} ${attackData.damageType} damage (base ${attackData.baseDamage} + ${attrValue} ${attackData.damageAttr})`;
+  } else if (margin >= 1) {
+    if (margin < minimumHitMargin) {
+      damageDescription = `Margin ${margin} misses at ${rangeBand} range.`;
+    } else {
+      const attrValue = Number(attacker.system.attributesEffective?.[attackData.damageAttr]
+        ?? attacker.system.attributes?.[attackData.damageAttr]?.value ?? 0);
+      damageAmount = attackData.baseDamage + attrValue;
+      damageDescription = `${damageAmount} ${attackData.damageType} damage (base ${attackData.baseDamage} + ${attrValue} ${attackData.damageAttr}`;
+      if (usesPhysicalDR) {
+        if (margin >= halfDRMargin) {
+          damageDescription += '; target DR halved (round up)';
+        } else {
+          damageDescription += '; full target DR';
+        }
+      }
+      if (margin >= conditionMargin) {
+        damageDescription += '; condition may apply';
+      }
+      damageDescription += ')';
+    }
   }
 
   // Apply feat damage bonuses (damage.bonus effects keyed by scope)
   if (damageAmount > 0) {
     const featBonus = attacker.system.damage?.featBonus || {};
-    const isRangedAtk = attackData.attackMode?.type === 'ranged';
+    const isRangedAtk = ['ranged', 'thrown'].includes(attackData.attackMode?.type);
     const bonusAll    = Number(featBonus.all    || 0);
     const bonusMelee  = !isRangedAtk ? Number(featBonus.melee   || 0) : 0;
     const bonusRanged =  isRangedAtk ? Number(featBonus.ranged  || 0) : 0;
@@ -915,6 +1012,12 @@ async function calculateDamage(attackData, attackMessageId, defenseRollMessage, 
     }
   }
 
+  const cappedDamage = capBestiaryWeaponDamage(attacker, damageAmount);
+  if (cappedDamage < damageAmount) {
+    damageAmount = cappedDamage;
+    damageDescription += ` (capped at ${cappedDamage})`;
+  }
+
   // Apply shield effect (if any)
   let _shieldNote = '';
   if (activeShieldEffect?.applied && activeShieldEffect.type === 'reroll') {
@@ -928,7 +1031,7 @@ async function calculateDamage(attackData, attackMessageId, defenseRollMessage, 
 
   // Build on-hit feat effect buttons (Cat 5)
   let onHitButtonsHtml = '';
-  if (damageAmount > 0 || margin >= 1) {
+  if (damageAmount > 0 || margin >= minimumHitMargin) {
     const hitButtons = featEffects.getOnHitButtons(attacker, {
       margin,
       targetId: attackData.targetId,
@@ -984,7 +1087,9 @@ async function calculateDamage(attackData, attackMessageId, defenseRollMessage, 
           <button class="apply-damage-btn" 
                   data-target-id="${attackData.targetId}"
                   data-damage="${damageAmount}"
-                  data-damage-type="${attackData.damageType}">
+                  data-damage-type="${attackData.damageType}"
+                  data-margin="${damageMargin}"
+                  data-range-band="${rangeBand ?? ''}">
             <i class="fas fa-heart-broken"></i> Apply ${damageAmount} Damage
           </button>
         </div>
@@ -1069,8 +1174,9 @@ function calculateEffectiveDR(target, damageType) {
  * @param {string} targetId - The target actor ID
  * @param {number} damage - The damage amount
  * @param {string} damageType - The damage type
+ * @param {number|null} damageMargin - Weapon attack margin, if applicable
  */
-export async function applyDamage(targetId, damage, damageType) {
+export async function applyDamage(targetId, damage, damageType, damageMargin = null, rangeBand = null) {
   // Try to find the token actor first (handles unlinked tokens with separate HP)
   let target = canvas.tokens.placeables.find(t => t.actor?.id === targetId)?.actor;
   
@@ -1095,10 +1201,16 @@ export async function applyDamage(targetId, damage, damageType) {
   
   // Calculate effective DR based on damage type
   let dr = 0;
+  let drWasHalved = false;
   
   // Physical damage types: check armor weakness/resistance
   if (['slashing', 'piercing', 'bludgeoning'].includes(damageType)) {
     dr = calculateEffectiveDR(target, damageType);
+    const halfDRMargin = ['medium', 'long'].includes(rangeBand) ? 3 : 2;
+    if (Number.isFinite(damageMargin) && damageMargin >= halfDRMargin) {
+      dr = Math.ceil(dr / 2);
+      drWasHalved = true;
+    }
   } else {
     // Energy damage types: use half of base DR summary
     const baseDR = target.system.dr?.total || 0;
@@ -1107,11 +1219,13 @@ export async function applyDamage(targetId, damage, damageType) {
   
   // Apply feat-provided resistances (e.g., from savant feats or others)
   let resistance = 0;
+  let isImmune = false;
   try {
     const featMods = featEffects.computeFeatModifiers(target);
     const r = featMods.resistances?.[damageType];
     if (r === 'immune') {
       // Full immunity
+      isImmune = true;
       resistance = damage;
     } else {
       resistance = r || 0;
@@ -1121,7 +1235,11 @@ export async function applyDamage(targetId, damage, damageType) {
   }
   
   // Apply DR
-  const finalDamage = Math.max(0, damage - dr - (isNaN(resistance) ? 0 : resistance));
+  const damageAfterMitigation = damage - dr - (isNaN(resistance) ? 0 : resistance);
+  const isWeaponHit = Number.isFinite(damageMargin) && damageMargin >= 1;
+  const finalDamage = isWeaponHit && !isImmune
+    ? Math.max(1, damageAfterMitigation)
+    : Math.max(0, damageAfterMitigation);
   
   const newHP = Math.max(0, currentHP - finalDamage);
   
@@ -1131,7 +1249,7 @@ export async function applyDamage(targetId, damage, damageType) {
   Hooks.call('legends.hpChanged', { target, oldHP: currentHP, newHP });
 
   ui.notifications.info(
-    `${target.name} takes ${finalDamage} ${damageType} damage${dr > 0 ? ` (${damage} - ${dr} DR` : ''}${resistance > 0 ? ` - ${resistance} resist` : ''}${dr > 0 ? `)` : ''}`
+    `${target.name} takes ${finalDamage} ${damageType} damage${dr > 0 ? ` (${damage} - ${dr} DR${drWasHalved ? ', halved' : ''}` : ''}${resistance > 0 ? ` - ${resistance} resist` : ''}${dr > 0 ? `)` : ''}`
   );
   
   // Post damage notification to chat (without revealing HP totals)
@@ -1140,7 +1258,7 @@ export async function applyDamage(targetId, damage, damageType) {
     content: `
       <div class="legends-damage-applied">
         <i class="fas fa-heart-broken"></i> <strong>${target.name}</strong> took ${finalDamage} ${damageType} damage!
-         ${dr > 0 ? `<br/><small>(${damage} damage - ${dr} DR${resistance > 0 ? ` - ${resistance} resist` : ''} = ${finalDamage} applied)</small>` : ''}
+         ${dr > 0 ? `<br/><small>(${damage} damage - ${dr} DR${drWasHalved ? ' (halved)' : ''}${resistance > 0 ? ` - ${resistance} resist` : ''} = ${finalDamage} applied)</small>` : ''}
       </div>
     `
   });
@@ -1292,8 +1410,10 @@ export function initializeCombatSystem() {
         const targetId = button.dataset.targetId;
         const damage = parseInt(button.dataset.damage);
         const damageType = button.dataset.damageType;
+        const damageMargin = parseInt(button.dataset.margin, 10);
+        const rangeBand = button.dataset.rangeBand || null;
 
-        await applyDamage(targetId, damage, damageType);
+        await applyDamage(targetId, damage, damageType, damageMargin, rangeBand);
       });
     });
     

@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>The Voidcaller is the first Aberration in this tier with genuine intelligence — not intelligence in the sense of mortal cognitive capability, but something that can evaluate situations, anticipate responses, and adjust behavior accordingly. The Signal is a passive effect it does not consciously control, which creates a complication for a summoner who needs allies nearby: the Signal damages and drains Current Luck from everyone within 30 feet without discrimination. A summoner who deploys one should plan for allies to maintain distance or accept ongoing Luck drain. Spatial Awareness means it cannot be flanked, ambushed, or approached from an unexpected angle — it always knows exactly where every creature is in a significant radius. Void Gate creates displacement hazards that can remove targets from effective positions. The Confusion from Void Tendril turns targets against their allies for the duration, which can be more disruptive than the damage.</p>"
+      "value": "<p>A large, floating aberration with a smooth, asymmetrical body and several dark eyes set at irregular angles.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -29,7 +29,7 @@
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 4,
         "label": "Agility"
       },
       "dexterity": {
@@ -70,30 +70,30 @@
       "value": 3.0
     },
     "skills": {
+      "arcane": 7,
+      "religion": 0,
       "persuasion": 0,
-      "athletics": 0,
-      "perception": 7,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
+      "stealth": 0,
       "intimidate": 5,
+      "wilderness": 0,
+      "deception": 5,
+      "writing": 0,
+      "language": 0,
+      "history": 0,
       "thievery": 0,
+      "perception": 7,
+      "rangedCombat": 6,
+      "acrobatics": 0,
+      "devices": 0,
       "perform": 0,
       "empathy": 0,
-      "arcane": 7,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 5,
-      "religion": 0,
-      "rangedCombat": 6,
       "investigate": 0,
+      "medicine": 0,
+      "athletics": 0,
       "society": 0,
+      "might": 0,
       "meleeCombat": 5,
-      "acrobatics": 0,
-      "stealth": 0
+      "craft": 0
     },
     "size": "large",
     "speed": {
@@ -111,35 +111,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 120 ft, Seam Sense 300 ft, See Invisibility, Perfect Sight 60 ft",
-    "tactics": "",
+    "tactics": "The Voidcaller is the first Aberration in this tier with genuine intelligence — not intelligence in the sense of mortal cognitive capability, but something that can evaluate situations, anticipate responses, and adjust behavior accordingly. The Signal is a passive effect it does not consciously control, which creates a complication for a summoner who needs allies nearby: the Signal damages and drains Current Luck from everyone within 30 feet without discrimination. A summoner who deploys one should plan for allies to maintain distance or accept ongoing Luck drain. Spatial Awareness means it cannot be flanked, ambushed, or approached from an unexpected angle — it always knows exactly where every creature is in a significant radius. Void Gate creates displacement hazards that can remove targets from effective positions. The Confusion from Void Tendril turns targets against their allies for the duration, which can be more disruptive than the damage.",
     "attacksNotes": "<p>Void Tendril [Combat]: Ranged attack (Dex 4 + Ranged Combat 6), Range: 60 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 16 force damage (12 + 4 Dex); target loses 3 from Current Luck; target makes Will [Easy] save or Confused until end of their next turn.</li>\n<li><strong>Margin 2:</strong> 16 force damage, DR halved (round up); Current Luck reduced by 4; target makes Will [Hard] save or Confused until end of their next turn.</li>\n<li><strong>Margin 3:</strong> 16 force damage, DR halved (round up); Current Luck reduced by 5; target makes Will [Hard] save or Confused for 1 minute; target must succeed on Will [Hard] save or be Dominated for 1 round: they take 1 action this round following the Voidcaller's instruction before the Confusion reasserts.</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>The Signal: Any creature that begins its turn within 30 feet of the Voidcaller must succeed on a Will [Easy] save or take 8 force damage (Ignore DR) and lose 2 from Current Luck. Creatures reduced to 0 Current Luck by this effect fall Unconscious for 1 hour. Spatial Awareness: The Voidcaller knows the precise location of every creature within 300 feet regardless of concealment, invisibility, or barriers. Void Gate (1/day) [Combat]: As 2 [Combat] actions, opens a two-way gate to the Space between planes at a point within 60 feet. Creatures that enter the gate voluntarily or are pushed through it are expelled 1d8 × 30 feet in a random direction. The gate persists for 1 minute and is 10 feet in diameter. The Voidcaller can close it early as a free action. Arcane Disruption: When the Voidcaller is targeted by a weave that requires an attack roll, it may use its [Reaction] to force the attacker to reroll, taking the worse result. Once per encounter. Resilient Defense (2/day): When the Voidcaller fails a saving throw, it may choose to succeed instead. Action Points (3): Boss template. Spend at the end of any other creature's turn: Move (1, up to half speed), Attack (1, no Multiple Action Penalty), Detect (1), Special Ability (2). Regains all at the start of its own turn.</p>",
+    "specialAbilitiesNotes": "<p><strong>The Signal</strong>: Any creature that begins its turn within 30 feet of the Voidcaller must succeed on a Will [Easy] save or take 8 force damage (Ignore DR) and lose 2 from Current Luck. Creatures reduced to 0 Current Luck by this effect fall Unconscious for 1 hour. <strong>Spatial Awareness</strong>: The Voidcaller knows the precise location of every creature within 300 feet regardless of concealment, invisibility, or barriers. <strong>Void Gate (1/day) [Combat]</strong>: As 2 [Combat] actions, opens a two-way gate to the Space between planes at a point within 60 feet. Creatures that enter the gate voluntarily or are pushed through it are expelled 1d8 × 30 feet in a random direction. The gate persists for 1 minute and is 10 feet in diameter. The Voidcaller can close it early as a free action. <strong>Arcane Disruption</strong>: When the Voidcaller is targeted by a weave that requires an attack roll, it may use its [Reaction] to force the attacker to reroll, taking the worse result. Once per encounter. <strong>Resilient Defense (2/day)</strong>: When the creature fails a saving throw, it may choose to succeed instead, up to 2 times per day. <strong>Action Points (3)</strong>: At the end of another creature's turn, spend 1 point to Move up to half speed, Attack without Multiple Action Penalty, or Detect; spend 2 points to use a Special Ability or 3 points to cast a Weave. Regain all 3 at the start of this creature's turn. It cannot spend points during its own turn.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "energyPool": {
         "value": 0,

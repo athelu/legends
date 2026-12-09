@@ -39,13 +39,16 @@ const CREATURE_TYPE_OPTIONS = [
 ];
 
 const HP_MULTIPLIER_OPTIONS = [
-  { value: 6,  label: '×6 — Fragile' },
+  { value: 3,  label: '×3 — Fragile' },
+  { value: 4,  label: '×4 — Standard' },
+  { value: 5,  label: '×5 — Tough' },
+  { value: 6,  label: '×6 — Massive' },
   { value: 7,  label: '×7 — Weak' },
-  { value: 8,  label: '×8 — Standard' },
+  { value: 8,  label: '×8 — PC-equivalent' },
   { value: 9,  label: '×9 — Tough' },
   { value: 10, label: '×10 — Hardy' },
   { value: 12, label: '×12 — Resilient' },
-  { value: 15, label: '×15 — Massive' },
+  { value: 15, label: '×15 — Legacy' },
   { value: 19, label: '×19 — Titanic' },
   { value: 30, label: '×30 — Legendary' },
 ];

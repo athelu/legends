@@ -321,6 +321,7 @@
         "value": 0,
         "bonus": 0
       },
+      "weaponDamageCap": 0,
       "luck": {
         "current": 2,
         "max": 2

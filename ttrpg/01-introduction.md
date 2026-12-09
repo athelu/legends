@@ -192,12 +192,13 @@ In combat, melee attacks use opposed rolls: both the attacker and defender roll 
 
 If you tie (both get the same number of successes), whoever rolled the lower total number wins.
 
-**The success margin (difference between successes) matters in combat:**
-- **Margin of 0:** Defender wins, no damage
-- **Margin of 1:** Attacker hits for base weapon damage
-- **Margin of 2:** Attacker hits for base weapon damage plus Strength
+**For melee attacks, the success margin (difference between successes) matters:**
+- **Margin of 0:** Compare modified dice totals; the lower total wins. If the attacker wins, they deal Margin 1 damage; otherwise, no damage.
+- **Margin of 1:** Attacker deals base weapon damage + damage attribute, minus full DR
+- **Margin of 2:** Same damage, but target's DR is halved (round up)
+- **Margin of 3+:** Same damage, DR halved (round up), plus a condition
 
-This creates interesting tactical decisions. Do you use Luck points to turn a 1-success win into a 2-success win for extra damage? Or save that Luck for defense later?
+This creates interesting tactical decisions. Do you use Luck points to turn a 1-success win into a 2-success win to bypass more DR? Or save that Luck for defense later?
 
 ### When Combat Begins
 Eventually, talking fails and combat begins. This shifts gameplay into encounter mode, where every second matters.
@@ -211,9 +212,9 @@ Importantly, this penalty only applies to actions tagged [Combat], like attackin
 
 ### Attacking at Range
 Ranged attacks work differently as the target doesn't normally actively defend. You roll Dexterity + Ranged Combat against success thresholds based on distance:
-- **Short range:** 1 success deals base damage, 2 successes deals base + Dexterity
-- **Medium range:** Need 2 successes for base + Dexterity
-- **Long range:** Need 2 successes for base + Dexterity, but add 1 to both dice
+- **Short range (up to the first increment):** Margin 1 deals base damage + Dexterity against full DR; Margin 2+ halves DR, and Margin 3+ also applies a condition.
+- **Medium range (above the first through the second increment):** Margin 1 misses; Margin 2 deals base damage + Dexterity against full DR; Margin 3+ halves DR.
+- **Long range (above the second through the third increment):** Margin 1 misses; Margin 2 deals base damage + Dexterity against full DR; Margin 3+ halves DR. Add 1 to both attack dice; long range is unavailable if no third increment is listed.
 
 Shooting into melee (where allies are adjacent to your target) adds 1 to both dice.
 

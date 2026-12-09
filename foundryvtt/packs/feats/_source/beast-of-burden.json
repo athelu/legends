@@ -19,7 +19,7 @@
       "tier": 0,
       "other": ""
     },
-    "benefits": "<p>Your encumbrance thresholds use Strength × 12 for Encumbered and Strength × 18 for Heavily Encumbered instead of the standard multiples. You ignore the dice penalties from the Encumbered condition entirely. Heavily Encumbered still reduces your speed but does not add to your dice.</p>",
+    "benefits": "<p>Your encumbrance thresholds use Strength × 15 for Encumbered and Strength × 22 for Heavily Encumbered instead of the standard multiples. You ignore the dice penalties from the Encumbered condition entirely. Heavily Encumbered still reduces your speed but does not add to your dice.</p>",
     "usageType": "passive",
     "usage": {
       "mode": "passive",

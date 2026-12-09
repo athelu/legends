@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>Tormentors are intelligent fiends — the first in the category with enough sophistication to evaluate the summoner's intentions rather than simply responding to instructions. They understand that they are being used and they are deciding how much that serves their interests. A Cooperative Tormentor executes instructions cleanly. A Friendly one — which requires exceptional targeting roll results — will proactively share observations from Pain Sense and suggest tactical adjustments. Fear Aura creates a perimeter of psychological pressure around them; Torment rewards them for targeting already-injured opponents, which they will do naturally without instruction. A summoner who calls one should be aware that it remembers the encounter afterward, including everything it learned about the summoner's capabilities, weaknesses, and allies.</p>"
+      "value": "<p>A lean, upright fiend with a narrow face, hooked horns, long fingers, and dark hide.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -70,30 +70,30 @@
       "value": 1.0
     },
     "skills": {
+      "arcane": 0,
+      "religion": 0,
       "persuasion": 0,
-      "athletics": 0,
-      "perception": 4,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
+      "stealth": 3,
       "intimidate": 5,
+      "wilderness": 0,
+      "deception": 4,
+      "writing": 0,
+      "language": 0,
+      "history": 0,
       "thievery": 0,
+      "perception": 4,
+      "rangedCombat": 0,
+      "acrobatics": 0,
+      "devices": 0,
       "perform": 0,
       "empathy": 0,
-      "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 4,
-      "religion": 0,
-      "rangedCombat": 0,
       "investigate": 0,
+      "medicine": 0,
+      "athletics": 0,
       "society": 0,
+      "might": 0,
       "meleeCombat": 4,
-      "acrobatics": 0,
-      "stealth": 3
+      "craft": 0
     },
     "size": "medium",
     "speed": {
@@ -111,35 +111,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 120 ft, Devil's Sight, Perfect sight 15 ft",
-    "tactics": "",
+    "tactics": "Tormentors are intelligent fiends — the first in the category with enough sophistication to evaluate the summoner's intentions rather than simply responding to instructions. They understand that they are being used and they are deciding how much that serves their interests. A Cooperative Tormentor executes instructions cleanly. A Friendly one — which requires exceptional targeting roll results — will proactively share observations from Pain Sense and suggest tactical adjustments. Fear Aura creates a perimeter of psychological pressure around them; Torment rewards them for targeting already-injured opponents, which they will do naturally without instruction. A summoner who calls one should be aware that it remembers the encounter afterward, including everything it learned about the summoner's capabilities, weaknesses, and allies.",
     "attacksNotes": "<p>Barbed Claws [Combat]: Melee attack (Agil 8 + Melee Combat 4), Reach: 5 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 12 damage (8 + 4 Str) + 1 Bleeding stack.</li>\n<li><strong>Margin 2:</strong> 12 damage, DR halved (round up) + 2 Bleeding stacks; target makes Will [Easy] save or Frightened until end of their next turn.</li>\n<li><strong>Margin 3:</strong> 12 damage, DR halved (round up) + 2 Bleeding stacks; Frightened; no save; target also Disoriented until end of their next turn.</li>\n</ul>\n<p>Agony Lance [Combat]: Ranged attack (Dex 3 + Ranged Combat 3), Range: 30 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 9 Negative damage (6 + 3 Dex); target Sickened until end of their next turn.</li>\n<li><strong>Margin 2:</strong> 9 Negative damage, DR halved (round up) + Sickened for 1 minute; Will [Easy] save each round to end.</li>\n<li><strong>Margin 3:</strong> 9 Negative damage, DR halved (round up) + Sickened for 1 minute + Weakened for 1 minute; no save.</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Fear Aura: Creatures within 10 feet that are not Fiends make a Will [Easy] save at the start of their turn. Failure: Frightened until they move outside the aura. Creatures immune to fear are unaffected. Pain Sense: The Tormentor automatically knows the current HP of every creature within 30 feet. It prioritizes wounded targets instinctively and communicates target HP to the summoner as a [Free] action each round if instructed. Torment: When the Tormentor hits a target that is already suffering any [Hindered] condition, deal an additional 4 Negative damage (Half DR) as the pain of their existing wound compounds. Devil's Sight: Sees through magical darkness as if dim light.</p>",
+    "specialAbilitiesNotes": "<p><strong>Fear Aura</strong>: Creatures within 10 feet that are not Fiends make a Will [Easy] save at the start of their turn. Failure: Frightened until they move outside the aura. Creatures immune to fear are unaffected. <strong>Pain Sense</strong>: The Tormentor automatically knows the current HP of every creature within 30 feet. It prioritizes wounded targets instinctively and communicates target HP to the summoner as a [Free] action each round if instructed. <strong>Torment</strong>: When the Tormentor hits a target that is already suffering any [Hindered] condition, deal an additional 4 Negative damage (Half DR) as the pain of their existing wound compounds. <strong>Devil's Sight</strong>: Sees through magical darkness as if dim light.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "energyPool": {
         "value": 0,

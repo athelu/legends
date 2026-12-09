@@ -1,15 +1,15 @@
-2026/08/22-15:15:22.939 2ca4 Recovering log #77
-2026/08/22-15:15:22.944 2ca4 Delete type=0 #77
-2026/08/22-15:15:22.944 2ca4 Delete type=3 #75
-2026/08/22-15:15:22.951 544 Level-0 table #83: started
-2026/08/22-15:15:22.955 544 Level-0 table #83: 132823 bytes OK
-2026/08/22-15:15:22.957 544 Delete type=0 #81
-2026/08/22-15:15:22.957 544 Manual compaction at level-0 from '!items!0078b8445fc47996' @ 72057594037927935 : 1 .. '!items!ff35c6d0b255dc77' @ 0 : 0; will stop at (end)
-2026/08/22-15:15:22.957 544 Manual compaction at level-1 from '!items!0078b8445fc47996' @ 72057594037927935 : 1 .. '!items!ff35c6d0b255dc77' @ 0 : 0; will stop at '!items!ff35c6d0b255dc77' @ 3265 : 1
-2026/08/22-15:15:22.957 544 Compacting 1@1 + 1@2 files
-2026/08/22-15:15:22.962 544 Generated table #84@1: 241 keys, 132823 bytes
-2026/08/22-15:15:22.962 544 Compacted 1@1 + 1@2 files => 132823 bytes
-2026/08/22-15:15:22.964 544 compacted to: files[ 0 0 1 0 0 0 0 ]
-2026/08/22-15:15:22.964 544 Delete type=2 #79
-2026/08/22-15:15:22.964 544 Delete type=2 #83
-2026/08/22-15:15:22.964 544 Manual compaction at level-1 from '!items!ff35c6d0b255dc77' @ 3265 : 1 .. '!items!ff35c6d0b255dc77' @ 0 : 0; will stop at (end)
+2026/11/11-20:39:11.772 6abc Recovering log #87
+2026/11/11-20:39:11.778 6abc Delete type=0 #87
+2026/11/11-20:39:11.778 6abc Delete type=3 #85
+2026/11/11-20:39:11.786 a1a0 Level-0 table #93: started
+2026/11/11-20:39:11.792 a1a0 Level-0 table #93: 132867 bytes OK
+2026/11/11-20:39:11.794 a1a0 Delete type=0 #91
+2026/11/11-20:39:11.794 a1a0 Manual compaction at level-0 from '!items!0078b8445fc47996' @ 72057594037927935 : 1 .. '!items!ff35c6d0b255dc77' @ 0 : 0; will stop at (end)
+2026/11/11-20:39:11.794 a1a0 Manual compaction at level-1 from '!items!0078b8445fc47996' @ 72057594037927935 : 1 .. '!items!ff35c6d0b255dc77' @ 0 : 0; will stop at '!items!ff35c6d0b255dc77' @ 3747 : 1
+2026/11/11-20:39:11.794 a1a0 Compacting 1@1 + 1@2 files
+2026/11/11-20:39:11.799 a1a0 Generated table #94@1: 241 keys, 132867 bytes
+2026/11/11-20:39:11.799 a1a0 Compacted 1@1 + 1@2 files => 132867 bytes
+2026/11/11-20:39:11.801 a1a0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/11/11-20:39:11.801 a1a0 Delete type=2 #89
+2026/11/11-20:39:11.801 a1a0 Delete type=2 #93
+2026/11/11-20:39:11.801 a1a0 Manual compaction at level-1 from '!items!ff35c6d0b255dc77' @ 3747 : 1 .. '!items!ff35c6d0b255dc77' @ 0 : 0; will stop at (end)

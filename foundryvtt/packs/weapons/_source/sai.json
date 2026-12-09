@@ -17,7 +17,7 @@
     "range": {
       "normal": 20,
       "medium": 40,
-      "long": 80
+      "long": 0
     },
     "attackModes": [
       {
@@ -49,7 +49,7 @@
         "range": {
           "normal": 20,
           "medium": 40,
-          "long": 80
+          "long": 0
         }
       }
     ],

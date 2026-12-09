@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>Bone Fiends are commanders. They assess before committing, use Wall of Bone to reshape the engagement geometry, Claw to hold high-priority targets, and Tail Sting to degrade the most dangerous opponent's combat effectiveness. Tactical Assessment makes them the first Fiend that actively contributes to the summoner's strategic planning rather than simply executing instructions. A summoner who engages with that assessment will find the Bone Fiend performs considerably above its TR. One who ignores it will find it still performs adequately — it will simply note, for its own satisfaction, that the summoner made an error. Bone Fiends remember everything and find incompetence irritating in a way that, over multiple summonings, tends to express itself in subtle ways that are technically within the terms of their agreement.</p>"
+      "value": "<p>A large fiend with an exposed, bone-plated frame, a long tail, and jagged ridges running over its limbs.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -29,7 +29,7 @@
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 7,
         "label": "Agility"
       },
       "dexterity": {
@@ -70,30 +70,30 @@
       "value": 1.0
     },
     "skills": {
+      "arcane": 0,
+      "religion": 0,
       "persuasion": 0,
-      "athletics": 0,
-      "perception": 5,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
+      "stealth": 0,
       "intimidate": 5,
+      "wilderness": 0,
+      "deception": 5,
+      "writing": 0,
+      "language": 0,
+      "history": 0,
       "thievery": 0,
+      "perception": 5,
+      "rangedCombat": 0,
+      "acrobatics": 0,
+      "devices": 0,
       "perform": 0,
       "empathy": 0,
-      "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 5,
-      "religion": 0,
-      "rangedCombat": 0,
       "investigate": 0,
+      "medicine": 0,
+      "athletics": 0,
       "society": 0,
+      "might": 0,
       "meleeCombat": 4,
-      "acrobatics": 0,
-      "stealth": 0
+      "craft": 0
     },
     "size": "large",
     "speed": {
@@ -111,35 +111,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 120 ft, Devil's Sight, Truesight 30 ft",
-    "tactics": "",
+    "tactics": "Bone Fiends are commanders. They assess before committing, use Wall of Bone to reshape the engagement geometry, Claw to hold high-priority targets, and Tail Sting to degrade the most dangerous opponent's combat effectiveness. Tactical Assessment makes them the first Fiend that actively contributes to the summoner's strategic planning rather than simply executing instructions. A summoner who engages with that assessment will find the Bone Fiend performs considerably above its TR. One who ignores it will find it still performs adequately — it will simply note, for its own satisfaction, that the summoner made an error. Bone Fiends remember everything and find incompetence irritating in a way that, over multiple summonings, tends to express itself in subtle ways that are technically within the terms of their agreement.",
     "attacksNotes": "<p>Claw [Combat]: Melee attack (Agil 7 + Melee Combat 4), Reach: 10 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 12 damage (8 + 4 Str).</li>\n<li><strong>Margin 2:</strong> 12 damage, DR halved (round up); target Grappled; no save; Grappled target takes 6 Negative damage at start of each of their turns.</li>\n<li><strong>Margin 3:</strong> 12 damage, DR halved (round up) + Grappled + Restrained; ongoing damage increases to 10 Negative.</li>\n</ul>\n<p>Tail Sting [Combat]: Melee attack (Agil 7 + Melee Combat 4), Reach: 10 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 12 damage (8 + 4 Str); target makes Fortitude [Easy] save or Poisoned (Strong) for 1 hour.</li>\n<li><strong>Margin 2:</strong> 12 damage, DR halved (round up); Poisoned (Strong); no save; target also Weakened for 1 minute.</li>\n<li><strong>Margin 3:</strong> 12 damage, DR halved (round up); Poisoned (Strong) + Weakened; target loses 3 from Current Luck pool as the venom disrupts vital energy.</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Fear Aura: 10-foot diameter; Will [Easy] save; failure: Frightened until outside aura. Wall of Bone (1/day) [Combat]: As 2 [Combat] actions, raises a 40-foot-long, 10-foot-high wall of bone and calcified matter from any available surface within 60 feet. Each 10-foot section has HP 20 and DR 4 against non-magical damage. Duration: until destroyed. The wall cannot be raised through living creatures. Tactical Assessment: At the start of combat, the Bone Fiend evaluates the battlefield and communicates its assessment to the summoner — primary threats, potential flanking angles, weakest targets. This assessment is accurate and delivered as a [Free] action on its first turn. Whether the summoner uses it is their decision. Resilient Defense (1/day): When the Bone Fiend fails a saving throw, it may choose to succeed instead. Action Points (3): Boss template. Spend at the end of any other creature's turn: Move (1, up to half speed), Attack (1, no Multiple Action Penalty), Detect (1), Special Ability (2). Regains all at the start of its own turn.</p>",
+    "specialAbilitiesNotes": "<p><strong>Fear Aura</strong>: 10-foot diameter; Will [Easy] save; failure: Frightened until outside aura. <strong>Wall of Bone (1/day) [Combat]</strong>: As 2 [Combat] actions, raises a 40-foot-long, 10-foot-high wall of bone and calcified matter from any available surface within 60 feet. Each 10-foot section has HP 20 and DR 4 against non-magical damage. Duration: until destroyed. The wall cannot be raised through living creatures. <strong>Tactical Assessment</strong>: At the start of combat, the Bone Fiend evaluates the battlefield and communicates its assessment to the summoner — primary threats, potential flanking angles, weakest targets. This assessment is accurate and delivered as a [Free] action on its first turn. Whether the summoner uses it is their decision. <strong>Resilient Defense (1/day)</strong>: When the creature fails a saving throw, it may choose to succeed instead, up to 1 times per day. <strong>Action Points (3)</strong>: At the end of another creature's turn, spend 1 point to Move up to half speed, Attack without Multiple Action Penalty, or Detect; spend 2 points to use a Special Ability or 3 points to cast a Weave. Regain all 3 at the start of this creature's turn. It cannot spend points during its own turn.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "energyPool": {
         "value": 0,

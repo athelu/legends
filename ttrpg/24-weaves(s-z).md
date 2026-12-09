@@ -494,12 +494,12 @@
 **Action:** Complex weave (2 actions)
 **Weaving Roll:** Water Potential + Water Mastery / Air Potential + Air Mastery
 **Targeting Roll:** Casting Stat + Water Mastery
-**Description:** Create wall of ice at medium range up to 60 feet long, 20 feet high, 1 foot thick (or hemisphere 10 feet diameter). Each 10ft section has HP = 12 + Water Potential, DR 6 vs nonmagical damage. Creatures within area when created make Reflex save or take 8 cold damage. Wall melts naturally over time.
+**Description:** Create wall of ice at medium range up to 60 feet long, 20 feet high, 1 foot thick (or hemisphere 10 feet diameter). Each section up to 10 feet wide and 10 feet high has HP = 96 + Water Potential and DR 6 / 6 / 5 (Slashing / Piercing / Bludgeoning), as described in [Objects and Structural Breaches](./27-combat.md#objects-and-structural-breaches). Creatures within area when created make Reflex save or take 8 cold damage. Wall melts naturally over time.
 **Applies Effects:** Frosted
 **Saving Throw:** Reflex
 **Damage Type:** Physical (Cold + Bludgeoning)
 **DR Interaction:** Full DR
-**Targeting Success Scaling:** 0 = fails, 1 = 1 round (6 HP), 2= full effect (12 HP), 3 = 10 minutes (24 HP) + frosted
+**Targeting Success Scaling:** 0 = fails, 1 = 1 round (half section HP, rounded up), 2 = full effect, 3 = 10 minutes (double section HP) + frosted
 
 ### Wall of Stone
 **Primary Energy:** Earth 6 (solid stone barrier anchored at location)
@@ -510,7 +510,7 @@
 **Action:** Complex weave (2 actions)
 **Weaving Roll:** Earth Potential + Earth Mastery / Space Potential + Space Mastery
 **Targeting Roll:** Casting Stat + Earth Mastery
-**Description:** Create permanent wall of stone at medium range up to 60 feet long, 20 feet high, 6 inches thick (or 30 feet long and 1 foot thick). Each 10ft section has HP = 16 + Earth Potential, DR 8.
+**Description:** Create wall of stone at medium range up to 60 feet long, 20 feet high, 6 inches thick (or 30 feet long and 1 foot thick). Each section up to 10 feet wide and 10 feet high has HP = 80 + Earth Potential at 6 inches thick or 160 + Earth Potential at 1 foot thick, and DR 8 / 8 / 6 (Slashing / Piercing / Bludgeoning), as described in [Objects and Structural Breaches](./27-combat.md#objects-and-structural-breaches).
 **Saving Throw:** None
 **Targeting Success Scaling:** 0 = fails, 1 = 1 minute, 2= permanent, 3 = double HP
 

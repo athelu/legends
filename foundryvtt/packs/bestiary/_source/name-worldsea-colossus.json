@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>A Worldsea Colossus does not freeze things. It converts the local environment into ice and then continues from there. World Glaciation on arrival creates permanent permafrost across an 80-foot diameter and Restrains everything within it for an hour. Primordial Cold Aura compounds cold conditions through multiple stages automatically — a Restrained enemy in the aura takes 34 cold damage per round from aura effects alone before the Colossus ### Attacks them. Glacial Apocalypse Engulfs at Margin 2 with no save. A summoner who calls one has determined that the fight ends in ice, and what the Worldsea Colossus determines is where the ice begins. Water Fae</p>"
+      "value": "<p>A Worldsea Colossus is a huge figure formed from blue-white ice and dense glacial matter. Layered ridges cross its body like ancient ice shelves, and frost gathers along its limbs and shoulders. The ground beneath it crusts over as it moves.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -21,7 +21,7 @@
     },
     "attributes": {
       "strength": {
-        "value": 7,
+        "value": 14,
         "label": "Strength"
       },
       "constitution": {
@@ -29,7 +29,7 @@
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 8,
         "label": "Agility"
       },
       "dexterity": {
@@ -62,6 +62,7 @@
       "value": 8,
       "bonus": 0
     },
+    "weaponDamageCap": 20,
     "luck": {
       "current": 5,
       "max": 5
@@ -70,30 +71,30 @@
       "value": 5.0
     },
     "skills": {
-      "persuasion": 0,
-      "athletics": 8,
-      "perception": 8,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
       "wilderness": 0,
-      "intimidate": 7,
-      "thievery": 0,
-      "perform": 0,
-      "empathy": 0,
       "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
+      "language": 0,
+      "perform": 0,
       "deception": 0,
+      "craft": 0,
       "religion": 0,
-      "rangedCombat": 0,
+      "empathy": 0,
+      "medicine": 0,
+      "perception": 8,
       "investigate": 0,
-      "society": 0,
+      "rangedCombat": 0,
+      "persuasion": 0,
       "meleeCombat": 7,
+      "athletics": 8,
+      "writing": 0,
+      "stealth": 0,
       "acrobatics": 0,
-      "stealth": 0
+      "history": 0,
+      "might": 0,
+      "devices": 0,
+      "society": 0,
+      "thievery": 0,
+      "intimidate": 7
     },
     "size": "huge",
     "speed": {
@@ -111,34 +112,32 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 120 ft, Blindsight 60 ft (cold detection)",
-    "tactics": "",
-    "attacksNotes": "<p>Glacial Apocalypse [Combat]: Melee attack (Agil 8 + Melee Combat 7), Reach: 20 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 15 damage (8 + 7 Str) + 5 cold damage (Half DR); target immediately Frozen + Prone; no save.</li>\n<li><strong>Margin 2:</strong> 15 damage, DR halved (round up) + 5 cold damage; immediately Engulfed in ice; Blinded + Grappled + Restrained; ongoing 10 cold damage per round; no save; Might/Acrobatics [Hard] check as full [Combat] action each round to escape.</li>\n<li><strong>Margin 3:</strong> 15 damage, DR halved (round up) + 5 cold damage + Engulfed; escape requires Might check with Misfortune, or ally intervention (4 [Interact] actions with fire, 6 without); ongoing damage increases to 14</li>\n</ul>\n<p>World Ice Storm [Combat]: Ranged attack (Dex 3 + Ranged Combat 6), Range: 200 ft, 30-foot diameter</p>\n<ul>\n<li><strong>Margin 1:</strong>: 20 cold damage (17 + 3 Dex) + Frozen + Prone.</li>\n<li><strong>Margin 2:</strong> 20 cold damage, DR halved (round up) + Frozen + Prone + Restrained for 1 round.</li>\n<li><strong>Margin 3:</strong> 20 cold damage, DR halved (round up) + Frozen + Prone + Restrained + Stunned until end of their next turn; no save on any effect.</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Primordial Cold Aura: Creatures starting their turn within 25 feet take 11 cold damage (Half DR). Frosted creatures become Frozen. Frozen creatures take additional 12 cold damage and become Restrained. Restrained creatures take additional 8 cold damage as ice continues accumulating. World Glaciation (1/day) [Combat]: As 2 [Combat] actions, releases the cold of the world's deepest ice in an 80-foot diameter. All non-designated creatures make a Fortitude [Hard] save.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 14 damage only. The radius becomes permanent permafrost until magically cleared.</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up) + Frozen for 1 minute.</li>\n<li><strong>Margin 3:</strong> 14 cold damage, DR halved (round up) + Frozen for 1 hour + Restrained for 1 hour; escape requires fire or an ally's sustained effort.</li>\n</ul>\n<p>Cold Immunity Sharing: The summoner and up to 6 designated allies gain immunity to non-magical cold damage within 60 feet. Powerful Build: Worldsea Colossus counts as Gargantuan for carrying, pushing, dragging, and lifting. Permafrost: Ground within 50 feet of the Glacier Giant where it has stood for at least 1 round becomes frozen. Frozen ground is Difficult Terrain and creatures moving across it make Acrobatics [Easy] checks or fall Prone. Ice Stride: Moves across ice and snow at full speed. Creates a thin frost trail wherever it walks; surfaces within 5 feet of its path become Difficult Terrain for 1 minute. Resilient Defense (3/day): When the Worldsea Colossus fails a saving throw, it may choose to succeed instead. Action Points (3): Boss template. Spend at the end of any other creature's turn: Move (1, up to half speed), Attack (1, no Multiple Action Penalty), Detect (1), Special Ability (2). Regains all at the start of its own turn.</p>",
+    "tactics": "A Worldsea Colossus does not freeze things. It converts the local environment into ice and then continues from there. When it uses World Glaciation, it creates permanent permafrost across an 80-foot diameter and can restrain creatures caught in the effect. Primordial Cold Aura compounds cold conditions through multiple stages automatically — a Restrained enemy in the aura takes 34 cold damage per round from aura effects alone before the Colossus Attacks them. Glacial Apocalypse Engulfs at Margin 2 with no save. A summoner who calls one has determined that the fight ends in ice, and what the Worldsea Colossus determines is where the ice begins.\nWater Fae",
+    "attacksNotes": "<p>Glacial Apocalypse [Combat]: Melee attack (Agil 8 + Melee Combat 7), Reach: 20 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong> 15 damage (8 + 14 Str, reduced to 15) + 5 cold damage (Half DR); combined damage capped at 20; target immediately Frozen + Prone; no save.</li>\n<li><strong>Margin 2:</strong> 15 damage, DR halved (round up) + 5 cold damage; immediately Engulfed in ice; Blinded + Grappled + Restrained; ongoing 10 cold damage per round; no save; Might/Acrobatics [Hard] check as full [Combat] action each round to escape.</li>\n<li><strong>Margin 3:</strong> 15 damage, DR halved (round up) + 5 cold damage + Engulfed; escape requires Might check with Misfortune, or ally intervention (4 [Interact] actions with fire, 6 without); ongoing damage increases to 14</li>\n</ul>\n<p>World Ice Storm [Combat]: Ranged attack (Dex 3 + Ranged Combat 6), Range: 200 ft, 30-foot diameter</p>\n<ul>\n<li><strong>Margin 1:</strong>: 20 cold damage (17 + 3 Dex) + Frozen + Prone.</li>\n<li><strong>Margin 2:</strong> 20 cold damage, DR halved (round up) + Frozen + Prone + Restrained for 1 round.</li>\n<li><strong>Margin 3:</strong> 20 cold damage, DR halved (round up) + Frozen + Prone + Restrained + Stunned until end of their next turn; no save on any effect.</li>\n</ul>",
+    "specialAbilitiesNotes": "<p><strong>Primordial Cold Aura</strong>: Creatures starting their turn within 25 feet take 11 cold damage (Half DR). Frosted creatures become Frozen. Frozen creatures take additional 12 cold damage and become Restrained. Restrained creatures take additional 8 cold damage as ice continues accumulating. <strong>World Glaciation (1/day) [Combat]</strong>: As 2 [Combat] actions, releases the cold of the world's deepest ice in an 80-foot diameter. All non-designated creatures make a Fortitude [Hard] save.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 14 damage only. The radius becomes permanent permafrost until magically cleared.</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up) + Frozen for 1 minute.</li>\n<li><strong>Margin 3:</strong> 14 cold damage, DR halved (round up) + Frozen for 1 hour + Restrained for 1 hour; escape requires fire or an ally's sustained effort.</li>\n</ul>\n<p><strong>Immunity Sharing</strong>: The summoner and up to 6 designated allies gain immunity to nonmagical cold while within 60 ft. <strong>Powerful Build</strong>: Count as one size category larger for carrying, pushing, dragging, and lifting limits. All encumbrance thresholds increase by 50%. See `30-encumberance.md`. <strong>Permafrost</strong>: Ground within 50 ft where the creature has stood for at least 1 round becomes frozen and Difficult Terrain. A creature moving across it must succeed at an Acrobatics [Easy] check or fall Prone. <strong>Ice Stride</strong>: The creature moves across ice and snow at full speed. It leaves a frost trail; surfaces within 5 feet of its path become Difficult Terrain for 1 minute. <strong>Resilient Defense (3/day)</strong>: When the creature fails a saving throw, it may choose to succeed instead, up to 3 times per day. <strong>Action Points (3)</strong>: At the end of another creature's turn, spend 1 point to Move up to half speed, Attack without Multiple Action Penalty, or Detect; spend 2 points to use a Special Ability or 3 points to cast a Weave. Regain all 3 at the start of this creature's turn. It cannot spend points during its own turn.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
+        "negative": 0,
+        "air": 0,
+        "space": 0,
+        "fire": 0,
+        "earth": 0,
+        "water": 0,
         "positive": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
+        "negative": 0,
+        "air": 0,
+        "space": 0,
+        "fire": 0,
+        "earth": 0,
+        "water": 0,
         "positive": 0
       },
       "energyPool": {

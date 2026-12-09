@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>Dark Stalkers are the first Shadow creature with genuine tactical sophistication. They manage their Planar Steps as resources — one to open with Shadow Ambush from an unexpected angle, one held for extraction when the engagement turns unfavorable. Death Sense ensures they always know which target is most vulnerable. Shadow Form in darkness gives them DR 8 against mundane ### Attacks, making them effectively immune to conventional weapons while in their preferred environment. A summoner who controls lighting conditions — ensuring the engagement happens in dim light or darkness — will find a Dark Stalker performs at well above its TR. The creature is also the first Shadow creature that actively evaluates when retreat serves its interests better than continued engagement, which it will execute without prompting if the tactical situation warrants it.</p>"
+      "value": "<p>A Dark Stalker is a medium-sized figure composed of dense shadow. Its humanoid outline is sharply defined in dim light, but the edges of its body blur into darkness; its features are difficult to distinguish even at close range.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -70,30 +70,30 @@
       "value": 1.0
     },
     "skills": {
+      "arcane": 0,
+      "religion": 0,
       "persuasion": 0,
-      "athletics": 4,
-      "perception": 5,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
+      "stealth": 7,
       "intimidate": 0,
+      "wilderness": 0,
+      "deception": 4,
+      "writing": 0,
+      "language": 0,
+      "history": 0,
       "thievery": 0,
+      "perception": 5,
+      "rangedCombat": 0,
+      "acrobatics": 0,
+      "devices": 0,
       "perform": 0,
       "empathy": 0,
-      "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 4,
-      "religion": 0,
-      "rangedCombat": 0,
       "investigate": 0,
+      "medicine": 0,
+      "athletics": 4,
       "society": 0,
+      "might": 0,
       "meleeCombat": 4,
-      "acrobatics": 0,
-      "stealth": 7
+      "craft": 0
     },
     "size": "medium",
     "speed": {
@@ -111,35 +111,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 120 ft, Devil's Sight, See Invisibility",
-    "tactics": "",
+    "tactics": "Dark Stalkers are the first Shadow creature with genuine tactical sophistication. They manage their Planar Steps as resources — one to open with Shadow Ambush from an unexpected angle, one held for extraction when the engagement turns unfavorable. Death Sense ensures they always know which target is most vulnerable. Shadow Form in darkness gives them DR 8 against mundane Attacks, making them effectively immune to conventional weapons while in their preferred environment. A summoner who controls lighting conditions — ensuring the engagement happens in dim light or darkness — will find a Dark Stalker performs at well above its TR. The creature is also the first Shadow creature that actively evaluates when retreat serves its interests better than continued engagement, which it will execute without prompting if the tactical situation warrants it.",
     "attacksNotes": "<p>Shadow Blade [Combat]: Melee attack (Agil 8 + Melee Combat 4), Reach: 5 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 9 damage (5 + 4 Str) + 3 Negative damage (Ignore DR); target loses 3 from Current Luck.</li>\n<li><strong>Margin 2:</strong> 9 damage, DR halved (round up) + 3 Negative damage; Current Luck reduced by 4; target Disoriented + Dazed until end of their next turn; no save.</li>\n<li><strong>Margin 3:</strong> 9 damage, DR halved (round up) + 3 Negative damage; Current Luck reduced by 5; Disoriented + Dazed; target makes Will save (1 success) or Frightened until end of their next.</li>\n</ul>\n<p>Shadow Bolt [Combat]: Ranged attack (Dex 3 + Ranged Combat 3), Range: 60 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 11 Negative damage (8 + 3 Dex); target loses 2 from Current Luck.</li>\n<li><strong>Margin 2:</strong> 11 Negative damage, DR halved (round up) + Disoriented until end of their next turn; Current Luck reduced by 3; no save.</li>\n<li><strong>Margin 3:</strong> 11 Negative damage, DR halved (round up) + Dazed for 1 minute; Current Luck reduced by 4; Will save each round to end.</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Shadow Form: While in dim light or darkness, DR increases to 8 against all non-magical damage and non-Positive energy damage. Positive energy ignores this entirely. Planar Step (2/short rest): As a [Move] action, steps briefly into the Shadow Plane and re-emerges up to 30 feet away in any dim or dark location it can see. Does not provoke opportunity ### Attacks. Cannot be used in bright light. Devil's Sight: Sees through magical darkness as if bright light. Death Sense: Automatically detects creatures below half HP within 60 feet and knows their precise location regardless of concealment or invisibility. Shadow Ambush: When the Dark Stalker ### Attacks on the same turn it used Planar Step, it has Fortune on that attack.</p>",
+    "specialAbilitiesNotes": "<p><strong>Shadow Form</strong>: While in dim light or darkness, DR increases to 8 against all non-magical damage and non-Positive energy damage. Positive energy ignores this entirely. <strong>Planar Step (2/short rest)</strong>: As a [Move] action, steps briefly into the Shadow Plane and re-emerges up to 30 feet away in any dim or dark location it can see. Does not provoke opportunity Attacks. Cannot be used in bright light. <strong>Devil's Sight</strong>: Sees through magical darkness as if bright light. <strong>Death Sense</strong>: Automatically detects creatures below half HP within 60 feet and knows their precise location regardless of concealment or invisibility. <strong>Shadow Ambush</strong>: When the Dark Stalker Attacks on the same turn it used Planar Step, it has Fortune on that attack.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "energyPool": {
         "value": 0,

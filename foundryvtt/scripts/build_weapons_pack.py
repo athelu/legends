@@ -230,9 +230,9 @@ def parse_weapons_md(md_file):
                 if not text: return {'normal': 0, 'medium': 0, 'long': 0}
                 nums = [int(n) for n in re.findall(r"([0-9]+)", text)]
                 if len(nums) == 1:
-                    return {'normal': nums[0], 'medium': nums[0]*2, 'long': nums[0]*4}
+                    return {'normal': nums[0], 'medium': 0, 'long': 0}
                 if len(nums) == 2:
-                    return {'normal': nums[0], 'medium': nums[1], 'long': nums[1]*2}
+                    return {'normal': nums[0], 'medium': nums[1], 'long': 0}
                 if len(nums) >= 3:
                     return {'normal': nums[0], 'medium': nums[1], 'long': nums[2]}
                 return {'normal': 0, 'medium': 0, 'long': 0}

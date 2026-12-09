@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>Voice Aetherim are authority figures. Mass Healing sustains entire parties; Divine Authority suppresses aggression in a single target without charm immunity applying; Word of Light stuns enemies through spoken command. A summoner who calls one into a complex encounter involving both combat and potential negotiation will find it capable of contributing meaningfully in both registers. It will also express opinions about the encounter's participants based on what Detect Evil and Perfect sigh reveal — observations delivered matter-of-factly and without diplomatic softening, because Voice Aetherim have no particular investment in sparing feelings when the truth is relevant.</p>"
+      "value": "<p>A tall, composed humanoid in flowing pale robes, with a luminous face and bright script worked into its garments.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -70,30 +70,30 @@
       "value": 2.0
     },
     "skills": {
+      "arcane": 0,
+      "religion": 5,
       "persuasion": 5,
-      "athletics": 0,
-      "perception": 6,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
+      "stealth": 0,
       "intimidate": 0,
+      "wilderness": 0,
+      "deception": 0,
+      "writing": 0,
+      "language": 0,
+      "history": 0,
       "thievery": 0,
+      "perception": 6,
+      "rangedCombat": 0,
+      "acrobatics": 0,
+      "devices": 0,
       "perform": 0,
       "empathy": 6,
-      "arcane": 0,
-      "writing": 0,
-      "medicine": 5,
-      "might": 0,
-      "craft": 0,
-      "deception": 0,
-      "religion": 5,
-      "rangedCombat": 0,
       "investigate": 0,
+      "medicine": 5,
+      "athletics": 0,
       "society": 0,
+      "might": 0,
       "meleeCombat": 5,
-      "acrobatics": 0,
-      "stealth": 0
+      "craft": 0
     },
     "size": "medium",
     "speed": {
@@ -111,35 +111,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 60 ft, Perfect Sight 60 ft",
-    "tactics": "",
+    "tactics": "Voice Aetherim are authority figures. Mass Healing sustains entire parties; Divine Authority suppresses aggression in a single target without charm immunity applying; Word of Light stuns enemies through spoken command. A summoner who calls one into a complex encounter involving both combat and potential negotiation will find it capable of contributing meaningfully in both registers. It will also express opinions about the encounter's participants based on what Detect Evil and Perfect sigh reveal — observations delivered matter-of-factly and without diplomatic softening, because Voice Aetherim have no particular investment in sparing feelings when the truth is relevant.",
     "attacksNotes": "<p>Radiant Strike [Combat]: Melee attack (Agil 8 + Melee Combat 5), Reach: 5 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 11 damage (7 + 4 Str) + 3 Positive damage (Half DR).</li>\n<li><strong>Margin 2:</strong> 11 damage, DR halved (round up) + 3 Positive damage; undead Frightened for 1 minute; Will [Hard] save to resist.</li>\n<li><strong>Margin 3:</strong> 11 damage, DR halved (round up) + 3 Positive damage; Frightened; no save; undead at half HP or below destroyed outright.</li>\n</ul>\n<p>Word of Light [Combat]: Ranged attack (Cha 6 + Religion 5), Range: 60 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: Target makes Will [Easy] save or Dazed until end of their next turn.</li>\n<li><strong>Margin 2:</strong> Target Stunned until end of their next turn; Will [Hard] save to resist.</li>\n<li><strong>Margin 3:</strong> Target Stunned for 1 minute; Will [Hard] save each round to end; undead also take 16 Positive damage (Half DR); no save on damage.</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Mass Healing (1/short rest) [Combat]: As 2 [Combat] actions, releases a pulse of Positive energy in a 30-foot diameter. All living allies in range heal HP equal to the Voice Aetherim's Wisdom score (7). Cannot affect undead or constructs. Protective Aura: Allies within 30 feet of the Voice Aetherim gain +3 DR against all damage. This aura is always active. Turn Undead (1/encounter) [Combat]: As a [Combat] action, releases a pulse of Positive energy in a 30-foot diameter. All undead in range make a Will save (opposed by Wis 7 + Religion 5). On failure, undead are Frightened and must move away from the Voice Aetherim as fast as possible for 1 minute. They cannot willingly move closer for the duration. Divine Authority: When the Voice Aetherim addresses a creature directly and that creature fails a Will save (opposed by Cha 6 + Persuasion 5), the creature cannot take harmful actions for 1 round as divine authority momentarily overwhelms their aggression. This is not Charm. Detect Evil: Automatically senses creatures with actively malicious intent within 120 feet and communicates their general direction and distance to the summoner as a [Free] action each round. Continual Radiance: Sheds bright light in a 40-foot radius and dim light for an additional 40 feet. The Shield Aetherim cannot suppress this light voluntarily. Resilient Defense (1/day): When the Voice Aetherim fails a saving throw, it may choose to succeed instead. Action Points (3): Boss template. Spend at the end of any other creature's turn: Move (1, up to half speed), Attack (1, no Multiple Action Penalty), Detect (1), Special Ability (2). Regains all at the start of its own turn.</p>",
+    "specialAbilitiesNotes": "<p><strong>Mass Healing (1/short rest) [Combat]</strong>: As 2 [Combat] actions, releases a pulse of Positive energy in a 30-foot diameter. All living allies in range heal HP equal to the Voice Aetherim's Wisdom score (7). Cannot affect undead or constructs. <strong>Protective Aura</strong>: Allies within 30 ft gain +3 DR against all damage. This aura is always active. <strong>Turn Undead (1/encounter) [Combat]</strong>: As a [Combat] action, releases a pulse of Positive energy in a 30-foot diameter. All undead in range make a Will save (opposed by Wis 7 + Religion 5). On failure, undead are Frightened and must move away from the Voice Aetherim as fast as possible for 1 minute. They cannot willingly move closer for the duration. <strong>Divine Authority</strong>: When the Voice Aetherim addresses a creature directly and that creature fails a Will save (opposed by Cha 6 + Persuasion 5), the creature cannot take harmful actions for 1 round as divine authority momentarily overwhelms their aggression. This is not Charm. <strong>Detect Evil</strong>: Automatically senses creatures with actively malicious intent within 120 feet and communicates their general direction and distance to the summoner as a [Free] action each round. <strong>Continual Radiance</strong>: The creature sheds bright light within 40 ft and dim light for an equal additional radius. It cannot suppress this light voluntarily. <strong>Resilient Defense (1/day)</strong>: When the creature fails a saving throw, it may choose to succeed instead, up to 1 times per day. <strong>Action Points (3)</strong>: At the end of another creature's turn, spend 1 point to Move up to half speed, Attack without Multiple Action Penalty, or Detect; spend 2 points to use a Special Ability or 3 points to cast a Weave. Regain all 3 at the start of this creature's turn. It cannot spend points during its own turn.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "energyPool": {
         "value": 0,
