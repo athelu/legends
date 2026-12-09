@@ -61,34 +61,34 @@ weights from the categories above to determine your total effective carried weig
 
 | Tier | Effective weight | Effect |
 |------|-----------------|--------|
-| Unencumbered | ≤ Str × 10 lbs | No penalty |
-| **Encumbered** | ≤ Str × 15 lbs | See below |
-| **Heavily Encumbered** | ≤ Str × 20 lbs | See below |
-| Over maximum | > Str × 20 lbs | Cannot move |
+| Unencumbered | ≤ Str × 12 lbs | No penalty |
+| **Encumbered** | ≤ Str × 18 lbs | See below |
+| **Heavily Encumbered** | ≤ Str × 24 lbs | See below |
+| Over maximum | > Str × 24 lbs | Cannot move |
 
-A character cannot move while carrying more than Str × 20 lbs effective weight.
+A character cannot move while carrying more than Str × 24 lbs effective weight.
 They may drop items as a [Free] action to reduce their load immediately.
 
 | Str | Unencumbered | Encumbered | Heavily enc. | Max |
 |-----|-------------|------------|--------------|-----|
-| 2 | ≤ 20 lbs | 21–30 | 31–40 | 40 |
-| 3 | ≤ 30 lbs | 31–45 | 46–60 | 60 |
-| 4 | ≤ 40 lbs | 41–60 | 61–80 | 80 |
-| 5 | ≤ 50 lbs | 51–75 | 76–100 | 100 |
-| 6 | ≤ 60 lbs | 61–90 | 91–120 | 120 |
-| 7 | ≤ 70 lbs | 71–105 | 106–140 | 140 |
-| 8 | ≤ 80 lbs | 81–120 | 121–160 | 160 |
+| 2 | ≤ 24 lbs | 25–36 | 37–48 | 48 |
+| 3 | ≤ 36 lbs | 37–54 | 55–72 | 72 |
+| 4 | ≤ 48 lbs | 49–72 | 73–96 | 96 |
+| 5 | ≤ 60 lbs | 61–90 | 91–120 | 120 |
+| 6 | ≤ 72 lbs | 73–108 | 109–144 | 144 |
+| 7 | ≤ 84 lbs | 85–126 | 127–168 | 168 |
+| 8 | ≤ 96 lbs | 97–144 | 145–192 | 192 |
 
 ## Lifting and Dragging
 
 Short-burst physical feats, distinct from sustained carry loads.
 
-**Lifting overhead:** Up to Str × 8 lbs freely. An Might check (Hard task)
-is required to lift anything above that up to a maximum of Str × 16 lbs.
+**Lifting overhead:** Up to Str × 15 lbs freely. A Might check (Hard task)
+is required to lift anything above that up to a maximum of Str × 30 lbs.
 
-**Dragging or pushing:** Up to Str × 24 lbs across flat ground. Halved on
+**Dragging or pushing:** Up to Str × 45 lbs across flat ground. Halved on
 difficult terrain. Costs 1 [Move] action per 5 feet moved.
 
 **Powerful Build** (Nephilim, Giants, and creatures with this trait): Count as
-one size category larger for all carrying, pushing, and dragging limits. All
-encumbrance thresholds increase by 50%.
+one size category larger for all carrying, pushing, dragging, and lifting
+limits. All encumbrance thresholds increase by 50%.

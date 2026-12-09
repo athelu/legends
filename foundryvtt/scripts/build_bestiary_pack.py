@@ -28,16 +28,19 @@ import json
 import re
 import sys
 from pathlib import Path
+from string import Formatter
 
 from pack_utils import generate_stable_id, ensure_key, md_to_html
 
 # Magic items lookup — populated by _load_magic_items() in main()
 _MAGIC_ITEMS: dict[str, dict] = {}
+_SHARED_ABILITY_TEMPLATES: dict[str, str] | None = None
 
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 
 BESTIARY_MD = Path(__file__).parent.parent.parent / "ttrpg" / "bestiary.md"
+BESTIARY_FRAMEWORK_MD = Path(__file__).parent.parent.parent / "ttrpg" / "bestiary_framework.md"
 OUTPUT_DIR  = Path(__file__).parent.parent / "packs" / "bestiary" / "_source"
 
 DEFAULT_NPC_IMG = "icons/svg/mystery-man.svg"
@@ -243,7 +246,8 @@ def _parse_attributes(attr_str: str) -> dict:
     """Parse 'Str 4 / Con 5 / Agil 3 / ...' into the attributes dict."""
     attrs = {v: 2 for v in ATTR_ABBREV.values()}
     for abbr, key in ATTR_ABBREV.items():
-        m = re.search(rf'\b{abbr}\s+(\d+)', attr_str, re.IGNORECASE)
+        pattern = r'agi(?:l)?' if abbr == 'agi' else abbr
+        m = re.search(rf'\b{pattern}\s+(\d+)', attr_str, re.IGNORECASE)
         if m:
             attrs[key] = int(m.group(1))
     return attrs
@@ -566,6 +570,7 @@ def _parse_equipment_section(equip_text: str, npc_name: str) -> list[dict]:
         if ref_name in _MAGIC_ITEMS:
             item_doc = copy.deepcopy(_MAGIC_ITEMS[ref_name])
             item_doc['_id'] = _item_id(npc_name, ref_name)
+            ensure_key(item_doc, 'items')
             items.append(item_doc)
         else:
             print(f'  [WARN] [[{ref_name}]] not found in magic items lookup — skipping.')
@@ -752,6 +757,85 @@ def _extract_flat_section(body: str, label: str) -> str:
     return m.group(1).strip() if m else ''
 
 
+def _shared_ability_templates() -> dict[str, str]:
+    """Load reusable ability definitions from the canonical bestiary framework."""
+    global _SHARED_ABILITY_TEMPLATES
+    if _SHARED_ABILITY_TEMPLATES is None:
+        framework = BESTIARY_FRAMEWORK_MD.read_text(encoding='utf-8')
+        section = re.search(
+            r'^### Reusable Creature Abilities\s*\n(.*?)(?=^### |\Z)',
+            framework,
+            re.MULTILINE | re.DOTALL,
+        )
+        if section is None:
+            raise ValueError(f"Reusable Creature Abilities section not found in {BESTIARY_FRAMEWORK_MD}")
+
+        templates = re.findall(
+            r'^- \*\*(.+?):\*\*\s*(.+)$',
+            section.group(1),
+            re.MULTILINE,
+        )
+        if not templates:
+            raise ValueError(f"No reusable creature abilities found in {BESTIARY_FRAMEWORK_MD}")
+        _SHARED_ABILITY_TEMPLATES = dict(templates)
+    return _SHARED_ABILITY_TEMPLATES
+
+
+def _expand_shared_abilities(content: str) -> str:
+    """Replace shared ability references with their complete framework definitions."""
+    templates = _shared_ability_templates()
+
+    def expand(match: re.Match) -> str:
+        prefix, name, parameter_text = match.groups()
+        name = name.strip()
+        template_name = name
+        parameters: dict[str, str] = {}
+
+        resilient_defense = re.fullmatch(r'Resilient Defense \((\d+)/day\)', name)
+        if resilient_defense:
+            template_name = 'Resilient Defense (X/day)'
+            parameters['uses'] = resilient_defense.group(1)
+
+        if re.fullmatch(r'Maelstrom \([^)]+\) \[Combat\]', name):
+            template_name = 'Maelstrom'
+
+        template = templates.get(template_name)
+        if template is None:
+            return match.group(0)
+
+        if parameter_text:
+            for parameter in parameter_text.split(';'):
+                key, separator, value = parameter.partition('=')
+                if not separator or not key.strip() or not value.strip():
+                    raise ValueError(f"Invalid parameter for shared ability {name!r}: {parameter!r}")
+                key = key.strip()
+                if key in parameters:
+                    raise ValueError(f"Duplicate parameter {key!r} for shared ability {name!r}")
+                parameters[key] = value.strip()
+
+        required = {
+            field
+            for _, field, _, _ in Formatter().parse(template)
+            if field is not None
+        }
+        if parameters.keys() != required:
+            missing = sorted(required - parameters.keys())
+            unexpected = sorted(parameters.keys() - required)
+            raise ValueError(
+                f"Invalid parameters for shared ability {name!r}: "
+                f"missing={missing}, unexpected={unexpected}"
+            )
+
+        return f"{prefix}**{name}**: {template.format_map(parameters)}"
+
+    return re.sub(
+        r'^([ \t]*(?:[-*]\s+)?)[*][*](.+?)[*][*](?:\s*:\s*(.*))?$',
+        expand,
+        content,
+        flags=re.MULTILINE,
+    )
+
+
 # ── NPC document builder ───────────────────────────────────────────────────────
 
 def build_npc_doc(name: str, body: str) -> dict:
@@ -787,6 +871,11 @@ def build_npc_doc(name: str, body: str) -> dict:
     attr_raw  = _get('Attributes') or 'Str 2 / Con 2 / Agil 2 / Dex 2 / Int 2 / Wis 2 / Cha 2 / Luck 2'
     attributes_raw = _parse_attributes(attr_raw)
     attributes = {k: {'value': v, 'label': k.capitalize()} for k, v in attributes_raw.items()}
+
+    damage_cap_raw = _get('Weapon Damage Cap')
+    if damage_cap_raw is not None and (not damage_cap_raw.isdecimal() or int(damage_cap_raw) < 1):
+        raise ValueError(f'Invalid weapon damage cap for {name!r}: {damage_cap_raw!r}')
+    weapon_damage_cap = int(damage_cap_raw) if damage_cap_raw is not None else 0
 
     skill_raw = _get('Skills') or ''
     skills    = _parse_skills(skill_raw)
@@ -830,7 +919,7 @@ def build_npc_doc(name: str, body: str) -> dict:
                 attacks_html = md_to_html(content)
             elif key == 'special_abilities':
                 existing = special_abilities_html
-                new_html = md_to_html(content)
+                new_html = md_to_html(_expand_shared_abilities(content))
                 special_abilities_html = (existing + '\n' + new_html).strip() if existing else new_html
             elif key == 'reactions':
                 reactions_html = md_to_html(content)
@@ -853,7 +942,9 @@ def build_npc_doc(name: str, body: str) -> dict:
     else:
         # Old flat format
         attacks_html = md_to_html(_extract_flat_section(body, 'Attacks'))
-        special_abilities_html = md_to_html(_extract_flat_section(body, 'Special Abilities'))
+        special_abilities_html = md_to_html(
+            _expand_shared_abilities(_extract_flat_section(body, 'Special Abilities'))
+        )
         reactions_html = md_to_html(_extract_flat_section(body, 'Reactions'))
         tactics_text = _field(body, 'Tactics') or ''
         description_html = md_to_html(_field(body, 'Description') or '')
@@ -926,6 +1017,7 @@ def build_npc_doc(name: str, body: str) -> dict:
             'attributes': attributes,
             'hp': {'value': hp_val, 'max': hp_max, 'temp': 0},
             'dr': {'value': dr_val, 'bonus': 0},
+            'weaponDamageCap': weapon_damage_cap,
             'luck': {'current': luck_val, 'max': luck_val},
             'cr': {'value': tr},
             'skills': skills,

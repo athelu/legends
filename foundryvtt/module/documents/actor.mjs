@@ -257,10 +257,10 @@ export function buildActorEncumbranceState(actor, ancestryEffects = null) {
   const powerfulBuild = hasPowerfulBuild(actor, ancestryEffects);
   const thresholdMultiplier = powerfulBuild ? 1.5 : 1;
   const thresholds = {
-    unencumbered: roundWeight(strengthScore * 10 * thresholdMultiplier),
-    encumbered: roundWeight(strengthScore * 15 * thresholdMultiplier),
-    heavilyEncumbered: roundWeight(strengthScore * 20 * thresholdMultiplier),
-    max: roundWeight(strengthScore * 20 * thresholdMultiplier),
+    unencumbered: roundWeight(strengthScore * 12 * thresholdMultiplier),
+    encumbered: roundWeight(strengthScore * 18 * thresholdMultiplier),
+    heavilyEncumbered: roundWeight(strengthScore * 24 * thresholdMultiplier),
+    max: roundWeight(strengthScore * 24 * thresholdMultiplier),
   };
 
   const physicalItems = actor.items.filter(item => PHYSICAL_ITEM_TYPES.has(item.type));

@@ -21,7 +21,7 @@
     },
     "attributes": {
       "strength": {
-        "value": 5,
+        "value": 9,
         "label": "Strength"
       },
       "constitution": {
@@ -29,7 +29,7 @@
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 7,
         "label": "Agility"
       },
       "dexterity": {
@@ -62,6 +62,7 @@
       "value": 4,
       "bonus": 0
     },
+    "weaponDamageCap": 14,
     "luck": {
       "current": 5,
       "max": 5
@@ -70,30 +71,30 @@
       "value": 2.0
     },
     "skills": {
-      "persuasion": 0,
-      "athletics": 0,
-      "perception": 5,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
-      "intimidate": 5,
-      "thievery": 0,
-      "perform": 0,
-      "empathy": 0,
-      "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 5,
-      "religion": 0,
-      "rangedCombat": 0,
-      "investigate": 0,
-      "society": 0,
       "meleeCombat": 3,
+      "craft": 0,
+      "perception": 5,
+      "medicine": 0,
+      "perform": 0,
+      "language": 0,
+      "investigate": 0,
+      "might": 0,
+      "devices": 0,
+      "persuasion": 0,
+      "deception": 5,
+      "intimidate": 5,
+      "writing": 0,
+      "stealth": 0,
+      "thievery": 0,
       "acrobatics": 0,
-      "stealth": 0
+      "athletics": 0,
+      "society": 0,
+      "rangedCombat": 0,
+      "history": 0,
+      "religion": 0,
+      "arcane": 0,
+      "empathy": 0,
+      "wilderness": 0
     },
     "size": "large",
     "speed": {
@@ -111,35 +112,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 120 ft, Devil's Sight, Truesight 30 ft",
     "tactics": "Bone Devils are commanders and negotiators — they spend the first round assessing before fully committing. Fear Aura keeps weaker enemies at a distance while they focus on primary threats. A Bone Devil that has agreed to terms will execute those terms with precision and will always point out when you could have asked for more.",
-    "attacksNotes": "<p>Claw [Combat]: Melee attack (Agil 7 + Melee Combat 3), Reach: 10 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 14 damage (9 + 5 Str)</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up)</li>\n</ul>\n<p>Tail Sting [Combat]: Melee attack (Agil 7 + Melee Combat 3), Reach: 10 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 13 damage (8 + 5 Str) + Fortitude [Easy] save or Poisoned (Strong).</li>\n<li><strong>Margin 2:</strong> 13 damage, DR halved (round up) + Poisoned (Strong) (no save) + Weakened condition for 1 minute.</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Fear Aura: Creatures within 10 feet that are not Fiends make a Will [Easy] save at the start of their turn. On failure, they gain the Frightened condition until they succeed. Creatures immune to fear or charm are unaffected. Wall of Ice (1/day): As 2 [Combat] actions, create a 60-foot-long, 20-foot-high wall of ice. Each section has HP 20 and DR 4. Duration until destroyed.</p>",
+    "attacksNotes": "<p>Claw [Combat]: Melee attack (Agil 7 + Melee Combat 3), Reach: 10 ft</p>\n<ul>\n<li><strong>Margin 1:</strong> 14 damage (9 + 9 Str, capped at 14)</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up)</li>\n</ul>\n<p>Tail Sting [Combat]: Melee attack (Agil 7 + Melee Combat 3), Reach: 10 ft</p>\n<ul>\n<li><strong>Margin 1:</strong> 14 damage (8 + 9 Str, capped at 14) + Fortitude [Easy] save or Poisoned (Strong).</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up) + Poisoned (Strong) (no save) + Weakened condition for 1 minute.</li>\n</ul>",
+    "specialAbilitiesNotes": "<p><strong>Fear Aura</strong>: Creatures within 10 feet that are not Fiends make a Will [Easy] save at the start of their turn. On failure, they gain the Frightened condition until they succeed. Creatures immune to fear or charm are unaffected. <strong>Wall of Ice (1/day)</strong>: As 2 [Combat] actions, create a 60-foot-long, 20-foot-high wall of ice. Each section has HP 20 and DR 4. Duration until destroyed.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
+        "positive": 0,
+        "time": 0,
+        "negative": 0,
+        "water": 0,
         "fire": 0,
         "air": 0,
         "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
-        "time": 0,
-        "positive": 0
+        "space": 0
       },
       "mastery": {
+        "positive": 0,
+        "time": 0,
+        "negative": 0,
+        "water": 0,
         "fire": 0,
         "air": 0,
         "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
-        "time": 0,
-        "positive": 0
+        "space": 0
       },
       "energyPool": {
         "value": 0,

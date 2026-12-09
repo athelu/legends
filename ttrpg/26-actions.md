@@ -14,9 +14,8 @@ Success (1+): Your ally subtracts 1 from both dice on their next action.
 **Cost:** 1
 **Requirements:** Agility or Dexterity 4
 **Effect:** You attempt to strike a weak spot or specific area of the target.  Declare before rolling. Add 1 to both attack die results
-**Margin 1:** if Margin 1 would normally apply damage, then apply base damage.
+**Margin 1:** Apply normal Margin 1 damage.
 **Margin 2:** Apply damage as normal for the Margin of success, but choose from the following bonuses:
-- Half DR
 - Apply specific condition
 - Deny shield Ranged Defense [Reaction]
 
@@ -35,7 +34,7 @@ Success (1+): Your ally subtracts 1 from both dice on their next action.
 ### Disarm [Combat]
 **Cost:** 1
 **Effect:** You use your attack to strike the hand of the target in a way to make them drop a held item. Declare before making roll. Make a normal combat check.
-**Margin 1:** if Margin 1 would normally apply damage, then apply base damage.
+**Margin 1:** Apply normal Margin 1 damage.
 **Margin 2:** Apply damage as normal for the Margin of success, and the target drops a held item of the attacker's choice.
 
 ### Feint [Combat]
@@ -82,7 +81,7 @@ Success (1+): Your ally subtracts 1 from both dice on their next action.
 ### Trip [Combat]
 **Cost:** 1
 **Effect:** You use your attack to strike the target in a way to make them lose their balance and fall. Declare before rolling. Target must be no more than one size larger than you. Make a normal combat check.
-**Margin 1:** if Margin 1 would normally apply damage, then apply base damage.
+**Margin 1:** Apply normal Margin 1 damage.
 **Margin 2:** Apply damage as normal for the Margin of success, and the target gains the prone condition
 
 ### Two-Weapon Fighting [Combat]

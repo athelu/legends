@@ -21,7 +21,7 @@
     },
     "attributes": {
       "strength": {
-        "value": 6,
+        "value": 11,
         "label": "Strength"
       },
       "constitution": {
@@ -29,7 +29,7 @@
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 7,
         "label": "Agility"
       },
       "dexterity": {
@@ -62,6 +62,7 @@
       "value": 5,
       "bonus": 0
     },
+    "weaponDamageCap": 18,
     "luck": {
       "current": 5,
       "max": 5
@@ -70,30 +71,30 @@
       "value": 4.0
     },
     "skills": {
-      "persuasion": 0,
-      "athletics": 0,
-      "perception": 7,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
-      "intimidate": 6,
-      "thievery": 0,
-      "perform": 0,
-      "empathy": 0,
-      "arcane": 4,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 0,
-      "religion": 0,
-      "rangedCombat": 0,
-      "investigate": 0,
-      "society": 0,
       "meleeCombat": 7,
+      "craft": 0,
+      "perception": 7,
+      "medicine": 0,
+      "perform": 0,
+      "language": 0,
+      "investigate": 0,
+      "might": 0,
+      "devices": 0,
+      "persuasion": 0,
+      "deception": 0,
+      "intimidate": 6,
+      "writing": 0,
+      "stealth": 4,
+      "thievery": 0,
       "acrobatics": 0,
-      "stealth": 4
+      "athletics": 0,
+      "society": 0,
+      "rangedCombat": 0,
+      "history": 0,
+      "religion": 0,
+      "arcane": 4,
+      "empathy": 0,
+      "wilderness": 0
     },
     "size": "large",
     "speed": {
@@ -111,35 +112,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 120 ft, Blindsight 30 ft",
     "tactics": "Drakes open with Frightful Presence to scatter weaker foes, then unleash Fire Breath on clustered enemies. They use flight to stay mobile, strafing with breath weapon when recharged.  Drakes  retreat if reduced below 60 HP, remembering enemies for future vengeance.",
-    "attacksNotes": "<p>Bite [Combat]: Melee attack (Agil 7 + Melee Combat 7), Reach: 10 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 14 damage (8 + 6 Str) + 4 fire damage</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up) + 4 fire damage</li>\n</ul>\n<p>Claw [Combat]: Melee attack (Agil 7 + Melee Combat 7 vs opponent's defense), Reach: 5 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 14 damage (8 + 6 Str)</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up)</li>\n</ul>\n<p>Fire Breath (Recharge 5-8) [Combat]: 30-foot cone. Each creature in area makes Reflex save, adding 1 to both Reflex save dice. 0 successes: 36 fire damage 1 success: 18 fire damage 2+ successes: 9 fire damage</p>",
-    "specialAbilitiesNotes": "<p>Large <strong>Size:</strong> Occupies 10×10 ft space, reach varies by attack. Frightful Presence (3/day): Each creature of dragon's choice within 60 feet that can see it must make Will [Easy] save: Failure: Frightened for 1 minute (can repeat save at end of each turn). Success: Immune to this dragon's Frightful Presence for 24 hours. Immunity: Fire damage, Frightened condition. Resilient Defense: 2/day - When fails a saving throw, can choose to succeed instead. Action Points (3): Boss template. Spend at the end of any other creature's turn: Move (1, up to half speed), Attack (1, no Multiple Action Penalty), Detect (1), Special Ability (2). Regains all at the start of its own turn.</p>",
+    "attacksNotes": "<p>Bite [Combat]: Melee attack (Agil 7 + Melee Combat 7), Reach: 10 ft</p>\n<ul>\n<li><strong>Margin 1:</strong> 14 damage (8 + 11 Str, reduced to 14) + 4 fire damage; combined damage capped at 18</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up) + 4 fire damage</li>\n</ul>\n<p>Claw [Combat]: Melee attack (Agil 7 + Melee Combat 7 vs opponent's defense), Reach: 5 ft</p>\n<ul>\n<li><strong>Margin 1:</strong> 18 damage (8 + 11 Str, capped at 18)</li>\n<li><strong>Margin 2:</strong> 18 damage, DR halved (round up)</li>\n</ul>\n<p>Fire Breath (Recharge 5-8) [Combat]: 30-foot cone. Each creature in area makes Reflex save, adding 1 to both Reflex save dice. 0 successes: 36 fire damage 1 success: 18 fire damage 2+ successes: 9 fire damage</p>",
+    "specialAbilitiesNotes": "<p>Large <strong>Size:</strong> Occupies 10×10 ft space, reach varies by attack. <strong>Frightful Presence (3/day)</strong>: Each creature of dragon's choice within 60 feet that can see it must make Will [Easy] save: Failure: Frightened for 1 minute (can repeat save at end of each turn). Success: Immune to this dragon's Frightful Presence for 24 hours. <strong>Immunity</strong>: Fire damage, Frightened condition. <strong>Resilient Defense (2/day)</strong>: When the creature fails a saving throw, it may choose to succeed instead, up to 2 times per day. <strong>Action Points (3)</strong>: At the end of another creature's turn, spend 1 point to Move up to half speed, Attack without Multiple Action Penalty, or Detect; spend 2 points to use a Special Ability or 3 points to cast a Weave. Regain all 3 at the start of this creature's turn. It cannot spend points during its own turn.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
+        "positive": 0,
+        "time": 0,
+        "negative": 0,
+        "water": 0,
         "fire": 0,
         "air": 0,
         "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
-        "time": 0,
-        "positive": 0
+        "space": 0
       },
       "mastery": {
+        "positive": 0,
+        "time": 0,
+        "negative": 0,
+        "water": 0,
         "fire": 0,
         "air": 0,
         "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
-        "time": 0,
-        "positive": 0
+        "space": 0
       },
       "energyPool": {
         "value": 0,

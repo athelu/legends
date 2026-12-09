@@ -172,6 +172,7 @@ def melee_attack(attacker: Creature, defender: Creature, modifier: int = 0, log:
     
     # Calculate damage based on margin and attacker type
     damage = 0
+    damage_margin = margin
     base_damage = 0
     
     # Determine base damage by creature type
@@ -194,26 +195,30 @@ def melee_attack(attacker: Creature, defender: Creature, modifier: int = 0, log:
         defense_total = defense_rolls[0] + defense_rolls[1]
         if attack_total < defense_total:
             # Attacker wins tiebreaker (lower roll)
-            damage = base_damage
-            log.append(f"    Tie - attacker wins tiebreaker ({attack_total} < {defense_total}): {damage} damage")
+            damage_margin = 1
+            damage = base_damage + attacker.strength
+            log.append(f"    Tie - attacker wins tiebreaker ({attack_total} < {defense_total}): Margin 1 damage {damage} (base {base_damage} + Str {attacker.strength})")
         elif defense_total < attack_total:
             # Defender wins tiebreaker (lower roll)
             log.append(f"    Tie - defender wins tiebreaker ({defense_total} < {attack_total}), no damage")
         else:
             # Perfect tie
             log.append(f"    Perfect tie ({attack_total} = {defense_total}) - defender wins, no damage")
-    elif margin == 1:
-        damage = base_damage
-        log.append(f"    Margin 1: {damage} damage")
-    elif margin >= 2:
+    elif margin >= 1:
         damage = base_damage + attacker.strength
-        log.append(f"    Margin 2+: {damage} damage (base {base_damage} + Str {attacker.strength})")
+        if margin == 1:
+            log.append(f"    Margin 1: {damage} damage (base {base_damage} + Str {attacker.strength})")
+        else:
+            log.append(f"    Margin {margin}: {damage} damage (base {base_damage} + Str {attacker.strength}; DR halved)")
+            if margin >= 3:
+                log.append("    Margin 3+: condition applies (condition effects not simulated)")
     
     # Apply DR
     if damage > 0:
-        actual_damage = max(0, damage - defender.dr)
+        effective_dr = (defender.dr + 1) // 2 if damage_margin >= 2 else defender.dr
+        actual_damage = max(1, damage - effective_dr)
         defender.current_hp -= actual_damage
-        log.append(f"    {defender.name} takes {actual_damage} damage (after DR {defender.dr})")
+        log.append(f"    {defender.name} takes {actual_damage} damage (after DR {effective_dr})")
         log.append(f"    {defender.name} HP: {defender.current_hp}/{defender.max_hp}")
         return actual_damage
     
@@ -660,7 +665,7 @@ def main():
     print("  - Complex Weaves (Fire Bolt): 3 Energy, 30ft range, provokes OA")
     print("  - Chain mail armor (DR 5)")
     print("  - Energy damage: Half DR applies")
-    print("  - Physical damage: Full DR applies")
+    print("  - Physical weapon damage: Full DR on Margin 1; half DR on Margin 2+")
     print("  - 3-action economy per turn")
     print("  - Multiple action penalty: +0, +1, +2 to dice")
     print("\n" + "=" * 60)

@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>Working animal. The Mule is not combat-trained and uses the ordinary bolt rules when frightened or injured while carrying a rider. Its stubbornness grants Fortune on checks to resist being forced into obviously dangerous movement.</p>"
+      "value": "<p>A sturdy, long-eared mule with a short mane, a compact coat, and strong legs.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -21,15 +21,15 @@
     },
     "attributes": {
       "strength": {
-        "value": 3,
+        "value": 10,
         "label": "Strength"
       },
       "constitution": {
-        "value": 4,
+        "value": 5,
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 5,
         "label": "Agility"
       },
       "dexterity": {
@@ -54,14 +54,15 @@
       }
     },
     "hp": {
-      "value": 16,
-      "max": 16,
+      "value": 20,
+      "max": 20,
       "temp": 0
     },
     "dr": {
       "value": 0,
       "bonus": 0
     },
+    "weaponDamageCap": 8,
     "luck": {
       "current": 5,
       "max": 5
@@ -70,30 +71,30 @@
       "value": 0.25
     },
     "skills": {
-      "persuasion": 0,
-      "athletics": 3,
-      "perception": 3,
       "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
-      "intimidate": 0,
-      "thievery": 0,
-      "perform": 0,
-      "empathy": 0,
-      "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
       "might": 0,
+      "meleeCombat": 0,
       "craft": 0,
+      "society": 0,
+      "perform": 0,
+      "rangedCombat": 0,
+      "perception": 3,
+      "empathy": 0,
+      "language": 0,
+      "thievery": 0,
+      "devices": 0,
+      "athletics": 3,
+      "stealth": 0,
+      "acrobatics": 0,
+      "medicine": 0,
+      "intimidate": 0,
+      "wilderness": 0,
+      "investigate": 0,
+      "writing": 0,
+      "arcane": 0,
       "deception": 0,
       "religion": 0,
-      "rangedCombat": 0,
-      "investigate": 0,
-      "society": 0,
-      "meleeCombat": 0,
-      "acrobatics": 0,
-      "stealth": 0
+      "persuasion": 0
     },
     "size": "large",
     "speed": {
@@ -113,31 +114,31 @@
     "resistances": [],
     "languages": [],
     "sensesNotes": "Normal",
-    "tactics": "A Mule avoids combat, refuses obviously suicidal commands, and kicks only when cornered. It is valued for carrying supplies through terrain where a horse would tire or lose its footing.",
-    "attacksNotes": "<p>Kick [Combat]: Only when cornered. Melee attack (Agil 3 + Melee Combat 2), Reach: 5 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 6 damage</li>\n<li><strong>Margin 2:</strong> 6 damage, DR halved (round up)</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Sure-Footed: The Mule has Fortune on Athletics checks made to keep footing on steep, loose, or uneven ground. Pack Animal: Treat the Mule as one size category larger for carrying, pushing, dragging, and lifting. This benefit does not change its combat size. Stubborn: The Mule has Fortune on saves against Frightened caused by environmental danger, but not against magical fear.</p>",
+    "tactics": "A Mule avoids combat, refuses obviously suicidal commands, and kicks only when cornered. It is valued for carrying supplies through terrain where a horse would tire or lose its footing.\n\n\nWorking animal. The Mule is not combat-trained and uses the ordinary bolt rules when frightened or injured while carrying a rider. Its stubbornness grants Fortune on checks to resist being forced into obviously dangerous movement.",
+    "attacksNotes": "<p>Kick [Combat]: Only when cornered. Melee attack (Agil 3 + Melee Combat 2), Reach: 5 ft</p>\n<ul>\n<li><strong>Margin 1:</strong> 8 damage (6 + 10 Str, capped at 8)</li>\n<li><strong>Margin 2:</strong> 8 damage, DR halved (round up)</li>\n</ul>",
+    "specialAbilitiesNotes": "<p><strong>Sure-Footed</strong>: The Mule has Fortune on Athletics checks made to keep footing on steep, loose, or uneven ground. <strong>Pack Animal</strong>: Treat the Mule as one size category larger for carrying, pushing, dragging, and lifting. This benefit does not change its combat size. <strong>Stubborn</strong>: The Mule has Fortune on saves against Frightened caused by environmental danger, but not against magical fear.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
         "negative": 0,
-        "space": 0,
         "water": 0,
+        "earth": 0,
+        "fire": 0,
+        "positive": 0,
+        "air": 0,
         "time": 0,
-        "positive": 0
+        "space": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
         "negative": 0,
-        "space": 0,
         "water": 0,
+        "earth": 0,
+        "fire": 0,
+        "positive": 0,
+        "air": 0,
         "time": 0,
-        "positive": 0
+        "space": 0
       },
       "energyPool": {
         "value": 0,

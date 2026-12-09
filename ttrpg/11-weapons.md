@@ -77,7 +77,7 @@ Before choosing a weapon, consider not just raw damage but how its properties in
 
 
 ### Range Format
-Ranges listed as Short/Medium/Long (e.g., 60/120/240 means short range 60ft, medium 120ft, long 240ft)
+Ranges are listed as Short/Medium/Long increments (e.g., 60/120/240 means short range up to 60 ft, medium range above 60 ft through 120 ft, and long range above 120 ft through 240 ft). If an increment is omitted, attacks at that range band are not possible.
 
 <!-- PACK:weapons -->
 
@@ -286,4 +286,3 @@ A warhammer with a piercing spike opposite the hammer head, combining armor-crus
 **Damage Type:** [Slashing] | **Reach:** 10 ft
 
 A long leather cord or series of cords designed to deliver slashing strikes at extended range. The whip's reach and ability to strike around defenses make it unique among melee weapons. This category includes bullwhips, cat-o'-nine-tails, scourges, and similar flexible striking weapons. While less damaging than rigid weapons, the whip's range and trip/disarm potential offer tactical advantages.
-

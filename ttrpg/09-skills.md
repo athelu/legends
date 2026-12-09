@@ -137,9 +137,11 @@ The D8 TTRPG uses 24 core skills tied to eight attributes. Each skill represents
 ### Might (Strength)
 **Description:** Raw physical power for breaking, lifting, and forcing. Used for feats of pure strength.
 
-**Simple Task (1 success):** Break down a wooden door, lift a heavy object (100+ lbs), bend iron bars, hold a gate open.
+**Simple Task (1 success):** Force a vulnerable latch or unsecured door, lift a heavy object (100+ lbs), bend a thin or weakened bar, hold a gate open.
 
-**Hard Task (2 successes):** Break down a reinforced door, lift an extremely heavy object (300+ lbs), break chains, force open a portcullis.
+**Hard Task (2 successes):** Force an accessible weak hinge or latch on a secured door, lift an extremely heavy object (300+ lbs), break a weakened chain, force open a portcullis with a vulnerable mechanism.
+
+Sound barriers and fittings are not automatically vulnerable to a Might check. See [Objects and Structural Breaches](./27-combat.md#objects-and-structural-breaches) for forcing openings and damaging the material itself.
 
 ---
 

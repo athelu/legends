@@ -21,7 +21,7 @@
     },
     "attributes": {
       "strength": {
-        "value": 5,
+        "value": 10,
         "label": "Strength"
       },
       "constitution": {
@@ -29,7 +29,7 @@
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 9,
         "label": "Agility"
       },
       "dexterity": {
@@ -62,6 +62,7 @@
       "value": 2,
       "bonus": 0
     },
+    "weaponDamageCap": 14,
     "luck": {
       "current": 5,
       "max": 5
@@ -70,30 +71,30 @@
       "value": 2.0
     },
     "skills": {
-      "persuasion": 0,
-      "athletics": 0,
-      "perception": 3,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
-      "intimidate": 0,
-      "thievery": 0,
-      "perform": 0,
-      "empathy": 0,
-      "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 0,
-      "religion": 0,
-      "rangedCombat": 0,
-      "investigate": 0,
-      "society": 0,
       "meleeCombat": 4,
+      "craft": 0,
+      "perception": 3,
+      "medicine": 0,
+      "perform": 0,
+      "language": 0,
+      "investigate": 0,
+      "might": 0,
+      "devices": 0,
+      "persuasion": 0,
+      "deception": 0,
+      "intimidate": 0,
+      "writing": 0,
+      "stealth": 5,
+      "thievery": 0,
       "acrobatics": 0,
-      "stealth": 5
+      "athletics": 0,
+      "society": 0,
+      "rangedCombat": 0,
+      "history": 0,
+      "religion": 0,
+      "arcane": 0,
+      "empathy": 0,
+      "wilderness": 0
     },
     "size": "large",
     "speed": {
@@ -111,35 +112,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 120 ft., Keen Smell",
-    "tactics": "Swamp Cats hunt in pairs or small groups, using the terrain to stalk prey before committing to Pounce. Pack ### Tactics and Pounce together make their opening turn devastating — one cat charges to trigger Prone while the second ### Attacks with subtracted dice against the downed target. They break off if badly wounded, retreating into the swamp to recover.",
-    "attacksNotes": "<p>Bite [Combat]: Melee attack (Agil 7 + Melee Combat 4), Reach 5 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 14 damage (9 + 5 Str).</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up).</li>\n</ul>\n<p>Claw [Combat]: Melee attack (Agil 7 + Melee Combat 4), Reach 5 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 14 damage (9 + 5 Str).</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up).</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Keen Smell: Scent-based Perception checks have Fortune. Pack ### Tactics: When an ally is within 5 feet of the target, subtract 1 from both attack dice. Pounce: If the Swamp Cat moves at least 20 feet straight toward a target and then hits with a claw attack on the same turn, the target must make a Fortitude save, opposed by the Cat's Str 5 + Melee Combat 5). On failure, the target gains the Prone condition. If the target is Prone, the Swamp Cat may immediately make one bite attack against it as a [Free] action.</p>",
+    "tactics": "Swamp Cats hunt in pairs or small groups, using the terrain to stalk prey before committing to Pounce. Pack Tactics and Pounce together make their opening turn devastating — one cat charges to trigger Prone while the second Attacks with subtracted dice against the downed target. They break off if badly wounded, retreating into the swamp to recover.",
+    "attacksNotes": "<p>Bite [Combat]: Melee attack (Agil 9 + Melee Combat 4), Reach 5 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong> 14 damage (9 + 10 Str, capped at 14).</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up).</li>\n</ul>\n<p>Claw [Combat]: Melee attack (Agil 9 + Melee Combat 4), Reach 5 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong> 14 damage (9 + 10 Str, capped at 14).</li>\n<li><strong>Margin 2:</strong> 14 damage, DR halved (round up).</li>\n</ul>",
+    "specialAbilitiesNotes": "<p><strong>Keen Smell</strong>: Scent-based Perception checks have Fortune. <strong>Pack Tactics</strong>: When the creature attacks a target with one of its allies within 5 feet, subtract 1 from both attack dice. <strong>Pounce</strong>: If the Swamp Cat moves at least 20 feet straight toward a target and then hits with a claw attack on the same turn, the target must make a Fortitude save, opposed by the Cat's Str 10 + Melee Combat 4. On failure, the target gains the Prone condition. If the target is Prone, the Swamp Cat may immediately make one bite attack against it as a [Free] action.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
+        "positive": 0,
+        "time": 0,
+        "negative": 0,
+        "water": 0,
         "fire": 0,
         "air": 0,
         "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
-        "time": 0,
-        "positive": 0
+        "space": 0
       },
       "mastery": {
+        "positive": 0,
+        "time": 0,
+        "negative": 0,
+        "water": 0,
         "fire": 0,
         "air": 0,
         "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
-        "time": 0,
-        "positive": 0
+        "space": 0
       },
       "energyPool": {
         "value": 0,

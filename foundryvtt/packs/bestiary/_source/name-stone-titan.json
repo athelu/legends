@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>Stone Titans are the point at which Stone Nephilim become effectively unkillable through mundane means. DR 8 plus Stone Skin plus regeneration plus immunity to non-magical piercing and slashing means conventional weapons accomplish nothing meaningful. Seismic Authority immediately Restrains as many enemies as possible; Continental Fist removes priority targets from the engagement through Engulfing. A summoner who calls one has effectively ended the question of whether the physical fight can be won.</p>"
+      "value": "<p>A huge form of packed earth and rough stone, with mineral seams and an uneven, weathered surface.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -21,7 +21,7 @@
     },
     "attributes": {
       "strength": {
-        "value": 7,
+        "value": 14,
         "label": "Strength"
       },
       "constitution": {
@@ -29,7 +29,7 @@
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 5,
         "label": "Agility"
       },
       "dexterity": {
@@ -62,6 +62,7 @@
       "value": 8,
       "bonus": 0
     },
+    "weaponDamageCap": 18,
     "luck": {
       "current": 5,
       "max": 5
@@ -70,30 +71,30 @@
       "value": 4.0
     },
     "skills": {
-      "persuasion": 0,
-      "athletics": 0,
-      "perception": 6,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
       "wilderness": 0,
-      "intimidate": 7,
-      "thievery": 0,
-      "perform": 0,
-      "empathy": 0,
       "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 8,
-      "craft": 0,
+      "language": 0,
+      "perform": 0,
       "deception": 0,
+      "craft": 0,
       "religion": 0,
-      "rangedCombat": 0,
+      "empathy": 0,
+      "medicine": 0,
+      "perception": 6,
       "investigate": 0,
-      "society": 0,
+      "rangedCombat": 0,
+      "persuasion": 0,
       "meleeCombat": 7,
+      "athletics": 0,
+      "writing": 0,
+      "stealth": 0,
       "acrobatics": 0,
-      "stealth": 0
+      "history": 0,
+      "might": 8,
+      "devices": 0,
+      "society": 0,
+      "thievery": 0,
+      "intimidate": 7
     },
     "size": "huge",
     "speed": {
@@ -111,34 +112,32 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 60 ft, Tremorsense 1 mile",
-    "tactics": "",
-    "attacksNotes": "<p>Continental Fist [Combat]: Melee attack (Agil 5 + Melee Combat 7), Reach: 15 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 18 damage (11 + 7 Str).</li>\n<li><strong>Margin 2:</strong> 18 damage, DR halved (round up); target Grappled + Prone + Restrained; ongoing 16 bludgeoning damage per round; no save; Fortitude save (Hard task, 2 successes) each round to break free.</li>\n<li><strong>Margin 3:</strong> 22 damage + immediately Engulfed (driven into ground); Blinded + Restrained + 24 bludgeoning damage per round; Might [Hard] check as full [Combat] action to escape, or ally excavates over 3 [Interact] actions.</li>\n</ul>\n<p>World Hurl [Combat]: Ranged attack (Dex 3 + Ranged Combat 6), Range: 120/240 ft, 15-foot diameter.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 18 bludgeoning damage (15 + 3 Dex) + Prone.</li>\n<li><strong>Margin 2:</strong> 18 bludgeoning damage, DR halved (round up) + Prone + Stunned until end of their next turn.</li>\n<li><strong>Margin 3:</strong> 18 bludgeoning damage, DR halved (round up) + Prone + Stunned; all creatures within 15 feet take 12 bludgeoning damage from shockwave.</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Immovable: Cannot be knocked Prone or moved. Earth Bond: While on natural earth or stone, regains 10 HP at the start of its turn. Suppressed if it took magical damage this round. Powerful Build: Stone Titan counts as Gargantuan for carrying, pushing, dragging, and lifting. Stone Grip: Creatures Grappled by the Stone Titan add 4 to both dice on Athletics, Acrobatics, and Might checks to escape. Seismic Authority (1/day) [Combat]: Strikes the ground once. A 60-foot diameter seismic event occurs. All non-designated creatures on natural ground make Fortitude [Hard] saves. Failure: 32 bludgeoning damage + Prone + Restrained for 1 minute; ally must spend 2 [Interact] actions digging them out or they succeed on a Might/Acrobatics [Hard] check as a full [Combat] action. 1 success: 16 damage + Prone only. Piercing and Slashing Immunity Sharing: The summoner and up to 2 designated allies gain immunity to non-magical piercing and slashing damage while within 30 feet. Action Points (3): Boss template. Spend at the end of any other creature's turn: Move (1, up to half speed), Attack (1, no Multiple Action Penalty), Detect (1), Special Ability (2). Regains all at the start of its own turn.</p>",
-    "reactionsNotes": "<p>Stone Skin [Reaction]: Once per round, reduce incoming physical damage by 12. Resilient Defense (3/day): When the Stone titan fails a saving throw, it may choose to succeed instead.</p>",
+    "tactics": "Stone Titans are exceptionally difficult to defeat through mundane means. DR 8 plus Stone Skin plus regeneration plus immunity to non-magical piercing and slashing protects them from conventional weapons. Seismic Authority immediately Restrains as many enemies as possible; Continental Fist removes priority targets from the engagement through Engulfing.",
+    "attacksNotes": "<p>Continental Fist [Combat]: Melee attack (Agil 5 + Melee Combat 7), Reach: 15 ft.</p>\n<ul>\n<li><strong>Margin 1:</strong> 18 damage (11 + 14 Str, capped at 18).</li>\n<li><strong>Margin 2:</strong> 18 damage, DR halved (round up); target Grappled + Prone + Restrained; ongoing 16 bludgeoning damage per round; no save; Fortitude save (Hard task, 2 successes) each round to break free.</li>\n<li><strong>Margin 3:</strong> 18 damage, DR halved (round up) + immediately Engulfed (driven into ground); Blinded + Restrained + 24 bludgeoning damage per round; Might [Hard] check as full [Combat] action to escape, or ally excavates over 3 [Interact] actions. Once per encounter, this hit also deals an additional 4 damage after the weapon damage cap.</li>\n</ul>\n<p>World Hurl [Combat]: Ranged attack (Dex 3 + Ranged Combat 6), Range: 120/240 ft, 15-foot diameter.</p>\n<ul>\n<li><strong>Margin 1:</strong>: 18 bludgeoning damage (15 + 3 Dex) + Prone.</li>\n<li><strong>Margin 2:</strong> 18 bludgeoning damage, DR halved (round up) + Prone + Stunned until end of their next turn.</li>\n<li><strong>Margin 3:</strong> 18 bludgeoning damage, DR halved (round up) + Prone + Stunned; all creatures within 15 feet take 12 bludgeoning damage from shockwave.</li>\n</ul>",
+    "specialAbilitiesNotes": "<p><strong>Immovable (absolute)</strong>: The creature cannot be knocked Prone or moved. <strong>Earth Bond</strong>: While standing on natural earth or stone, the creature regains 10 HP at the start of its turn. This healing is suppressed if it took magical damage this round. <strong>Powerful Build</strong>: Count as one size category larger for carrying, pushing, dragging, and lifting limits. All encumbrance thresholds increase by 50%. See `30-encumberance.md`. <strong>Stone Grip</strong>: Creatures Grappled by the creature add 4 to both dice on Athletics, Acrobatics, and Might checks to escape. <strong>Seismic Authority (1/day) [Combat]</strong>: Striking the ground creates a 60-foot diameter seismic event. All non-designated creatures on natural ground make Fortitude [Hard] saves. On failure, they take 32 damage and become Prone and Restrained for 1 minute; an ally must spend 2 [Interact] actions to dig them out, or they can escape with a Might/Acrobatics [Hard] check as a full [Combat] action. On 1 success, they take 16 damage and become Prone only. <strong>Immunity Sharing</strong>: The summoner and up to 2 designated allies gain immunity to nonmagical piercing and slashing while within 30 ft. <strong>Action Points (3)</strong>: At the end of another creature's turn, spend 1 point to Move up to half speed, Attack without Multiple Action Penalty, or Detect; spend 2 points to use a Special Ability or 3 points to cast a Weave. Regain all 3 at the start of this creature's turn. It cannot spend points during its own turn.</p>",
+    "reactionsNotes": "<p>Stone Skin [Reaction]: Once per round, reduce incoming physical damage by 12. <strong>Resilient Defense (3/day)</strong></p>",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
+        "negative": 0,
+        "air": 0,
+        "space": 0,
+        "fire": 0,
+        "earth": 0,
+        "water": 0,
         "positive": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
+        "negative": 0,
+        "air": 0,
+        "space": 0,
+        "fire": 0,
+        "earth": 0,
+        "water": 0,
         "positive": 0
       },
       "energyPool": {

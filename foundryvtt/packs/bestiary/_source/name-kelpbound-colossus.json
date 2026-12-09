@@ -21,7 +21,7 @@
     },
     "attributes": {
       "strength": {
-        "value": 6,
+        "value": 12,
         "label": "Strength"
       },
       "constitution": {
@@ -29,7 +29,7 @@
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 7,
         "label": "Agility"
       },
       "dexterity": {
@@ -62,6 +62,7 @@
       "value": 4,
       "bonus": 0
     },
+    "weaponDamageCap": 18,
     "luck": {
       "current": 5,
       "max": 5
@@ -70,30 +71,30 @@
       "value": 4.0
     },
     "skills": {
-      "persuasion": 0,
-      "athletics": 0,
-      "perception": 3,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
       "wilderness": 0,
-      "intimidate": 0,
-      "thievery": 0,
-      "perform": 0,
-      "empathy": 0,
       "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 5,
-      "craft": 0,
+      "language": 0,
+      "perform": 0,
       "deception": 0,
+      "craft": 0,
       "religion": 0,
-      "rangedCombat": 0,
+      "empathy": 0,
+      "medicine": 0,
+      "perception": 3,
       "investigate": 0,
-      "society": 0,
+      "rangedCombat": 0,
+      "persuasion": 0,
       "meleeCombat": 7,
+      "athletics": 0,
+      "writing": 0,
+      "stealth": 4,
       "acrobatics": 0,
-      "stealth": 4
+      "history": 0,
+      "might": 5,
+      "devices": 0,
+      "society": 0,
+      "thievery": 0,
+      "intimidate": 0
     },
     "size": "huge",
     "speed": {
@@ -114,29 +115,29 @@
     "languages": [],
     "sensesNotes": "Blindsight 60 ft through water and living vegetation",
     "tactics": "The Kelpbound Colossus waits motionless in a kelp forest or around a wreck, then uses Kelp Snare to separate swimmers from their boats. It grapples one target while its second slam controls the rescue attempt. It retreats into dense vegetation when exposed to fire and returns once the threat is gone.",
-    "attacksNotes": "<p>Kelp Slam [Combat]: Melee attack (Agil 7 + Melee Combat 7), Reach: 15 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 16 damage (10 + 6 Str)</li>\n<li><strong>Margin 2:</strong> 16 damage, DR halved (round up); target is Grappled</li>\n</ul>\n<p>Multiattack [Combat]: The Kelpbound Colossus makes two Kelp Slam ### Attacks against one or two targets. Shared Attribute Roll (Agil 4): Roll Agility once and apply it to both ### Attacks. Roll Melee Combat separately for each attack.</p>",
-    "specialAbilitiesNotes": "<p>False Appearance: While motionless in a kelp forest, mangrove channel, or wreck covered in vegetation, the Kelpbound Colossus is indistinguishable from the surrounding growth. A creature that succeeds on a Hard Perception check notices movement or an unnatural shape before it ### Attacks. Kelp Snare (Recharge 5-8) [Combat]: Kelp erupts in a 20-foot square within 60 feet. Creatures in the area make Reflex saves opposed by the Colossus's Might 5 + Melee Combat 6. On a loss, a creature becomes Restrained until it succeeds on a Hard Athletics or Acrobatics check as a [Combat] action. The area is Difficult Terrain for 1 minute. Tide-Fed Renewal: At the start of its turn while submerged in natural water, the Kelpbound Colossus regains 4 HP. This does not function while it is on fire or while it has taken fire damage since the end of its last turn. Plant Resilience: The Kelpbound Colossus is immune to Blinded, Deafened, and Exhaustion. It does not need air, food, or sleep. Action Points (3): Boss template. Spend at the end of any other creature's turn: Move (1, up to half speed), Attack (1, no Multiple Action Penalty), Detect (1), Special Ability (2). Regains all at the start of its own turn.</p>",
+    "attacksNotes": "<p>Kelp Slam [Combat]: Melee attack (Agil 7 + Melee Combat 7), Reach: 15 ft</p>\n<ul>\n<li><strong>Margin 1:</strong> 18 damage (10 + 12 Str, capped at 18)</li>\n<li><strong>Margin 2:</strong> 18 damage, DR halved (round up); target is Grappled</li>\n</ul>",
+    "specialAbilitiesNotes": "<p><strong>False Appearance</strong>: While motionless in a kelp forest, mangrove channel, or wreck covered in vegetation, the Kelpbound Colossus is indistinguishable from the surrounding growth. A creature that succeeds on a Hard Perception check notices movement or an unnatural shape before it Attacks. <strong>Kelp Snare (Recharge 5-8) [Combat]</strong>: Kelp erupts in a 20-foot square within 60 feet. Creatures in the area make Reflex saves opposed by the Colossus's Might 5 + Melee Combat 6. On a loss, a creature becomes Restrained until it succeeds on a Hard Athletics or Acrobatics check as a [Combat] action. The area is Difficult Terrain for 1 minute. <strong>Tide-Fed Renewal</strong>: At the start of its turn while submerged in natural water, the Kelpbound Colossus regains 4 HP. This does not function while it is on fire or while it has taken fire damage since the end of its last turn. <strong>Plant Resilience</strong>: The Kelpbound Colossus is immune to Blinded, Deafened, and Exhaustion. It does not need air, food, or sleep. <strong>Action Points (3)</strong>: At the end of another creature's turn, spend 1 point to Move up to half speed, Attack without Multiple Action Penalty, or Detect; spend 2 points to use a Special Ability or 3 points to cast a Weave. Regain all 3 at the start of this creature's turn. It cannot spend points during its own turn.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
+        "negative": 0,
+        "air": 0,
+        "space": 0,
+        "fire": 0,
+        "earth": 0,
+        "water": 0,
         "positive": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
+        "negative": 0,
+        "air": 0,
+        "space": 0,
+        "fire": 0,
+        "earth": 0,
+        "water": 0,
         "positive": 0
       },
       "energyPool": {

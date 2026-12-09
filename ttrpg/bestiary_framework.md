@@ -65,7 +65,7 @@ Against an equal defender, an attacker hits about 47% of the time (tie-breakers 
 
 ## Damage Model
 
-Natural weapons and manufactured weapons deal damage as follows:
+Melee and short-range weapon attacks use the following damage thresholds:
 
 | Margin | Damage |
 |--------|--------|
@@ -73,12 +73,22 @@ Natural weapons and manufactured weapons deal damage as follows:
 | 2 | The same damage, but the target's DR is **halved (round up)** |
 | 3+ | The same damage, DR halved (round up), **plus a condition** (prone, disarmed, bleeding, or the attack's listed rider) |
 
-Stat blocks list the damage value once and note the DR effect:
+For ranged and thrown attacks, use the range-specific thresholds: at short range use this table; at medium and long range Margin 1 misses, Margin 2 deals damage against full DR, and Margin 3+ halves DR. The general Margin 3+ condition applies only at short range. Long-range attacks add 1 to both attack dice, and are unavailable without a listed third range increment.
+
+For melee and short-range ranged attacks, stat blocks can list the damage value once:
 
 ```
 - **Margin 1:** 12 damage (8 + 4 Str)
 - **Margin 2:** 12 damage, DR halved (round up)
 - **Margin 3:** 12 damage, DR halved (round up), plus [condition]
+```
+
+For medium- or long-range ranged attacks, use:
+
+```
+- **Margin 1:** Miss
+- **Margin 2:** 12 damage (8 + 4 Dex), full DR
+- **Margin 3+:** 12 damage, DR halved (round up)
 ```
 
 A hit always deals at least 1 damage.
@@ -99,6 +109,12 @@ Damage must not scale with tier the way HP once did. PC HP is flat, so a hit tha
 | 6 | 22 | 32 |
 | 7 | 24 | 36 |
 | 8 | 26 | 40 |
+
+**Extended-attribute creatures:** When a non-humanoid creature has any attribute above 8, its weapon and natural-weapon hits are capped at its tier's Max Single Hit before the target's DR. Add the full damage attribute and any recurring damage bonuses first, then apply the cap. For mixed-damage hits, the cap applies to the combined damage; record the capped amount of each type in the stat block and apply each type's DR normally. A limited ability usable no more than once per encounter may add its damage after the cap. The cap applies to each hit, not the damage from an entire turn. Record the cap and the final capped damage in the stat block. Other creatures continue to use the caps as design limits.
+
+For example, a Tier 1/4 horse with Strength 10 and a 6-damage hoof has a raw hit of 16, capped at 8 before DR. A Tier 8 creature with Strength 16 and a 14-damage bite has a raw hit of 30, capped at 26 before DR. The cap does not reduce Strength for carrying, checks, or other effects. It does not apply to attacks against objects or structures; those use their normal damage rules.
+
+In Foundry, set the NPC sheet's **Weapon Damage Cap** to the listed cap; 0 disables it. The automated weapon attack caps damage after its calculated bonuses and before defenses. Mixed-damage hits require manual calculation using the listed capped components; the automated weapon attack does not combine separate damage types under one cap. Apply damage from a qualifying once-per-encounter ability manually after the cap. Object and structure damage also requires manual calculation.
 
 **Save-based effects** (breath weapons, auras, area blasts) skip the attack roll, so they must be weaker than an attack. A failed save (0 successes) deals the amount above, 1 success deals half, and 2+ successes deal one quarter. Rounds up. Boss creatures may use 1.5× these values.
 
@@ -201,12 +217,12 @@ Size categories above Medium scale Strength-based carrying thresholds. Powerful 
 
 | Size | Unencumbered | Encumbered | Heavily Encumbered | Max |
 |------|-------------|------------|-------------------|-----|
-| Tiny | Str × 5 | Str × 7 | Str × 10 | Str × 10 |
-| Small | Str × 8 | Str × 12 | Str × 16 | Str × 16 |
-| Medium | Str × 10 | Str × 15 | Str × 20 | Str × 20 |
-| Large | Str × 15 | Str × 22 | Str × 30 | Str × 30 |
-| Huge | Str × 20 | Str × 30 | Str × 40 | Str × 40 |
-| Gargantuan | Str × 30 | Str × 45 | Str × 60 | Str × 60 |
+| Tiny | Str × 6 | Str × 8 | Str × 12 | Str × 12 |
+| Small | Str × 10 | Str × 14 | Str × 19 | Str × 19 |
+| Medium | Str × 12 | Str × 18 | Str × 24 | Str × 24 |
+| Large | Str × 18 | Str × 26 | Str × 36 | Str × 36 |
+| Huge | Str × 24 | Str × 36 | Str × 48 | Str × 48 |
+| Gargantuan | Str × 36 | Str × 54 | Str × 72 | Str × 72 |
 
 ### Size and Movement Through Spaces
 
@@ -234,9 +250,9 @@ A swarm is a mass of Tiny or Small creatures acting as a unified threat — a co
 
 **Swarm Body:** A swarm can occupy the same space as another creature and move through any opening large enough for its constituent creatures. A swarm of rats flows under a door. A swarm of hornets surrounds a target entirely.
 
-**Damage Resistance:** Physical damage (Slashing, Piercing, Bludgeoning) is halved against swarms. Individual weapons are simply not efficient against hundreds of small targets. Fire, acid, thunder, and area-effect weaves bypass this resistance entirely.
+**Physical Damage Immunity:** Single target physical damage (Slashing, Piercing, Bludgeoning) does no damage to a swarm. Individual weapons are simply not efficient against hundreds of small targets. Fire, acid, thunder, and area-effect weaves bypass this resistance entirely.
 
-**Area Vulnerability:** Any weave or effect that covers the swarm's full space deals full damage. No saving throw is required on the damage application, though saves still apply to conditions from those effects.
+**Area Vulnerability:** Any weave or effect that covers the swarm's full space deals full damage.  Saving throws still apply.
 
 **Cannot Be Grappled or Restrained:** Grapple, Shove, Trip, and Disarm attempts automatically fail against a swarm. Forced movement effects also fail.
 
@@ -263,8 +279,19 @@ Specify the constituent creature type. Carry over relevant special abilities fro
 
 ## Attribute Guidelines by Tier
 
+### Exceptional Creature Attributes
+
+Non-humanoid creatures can have attributes from 1 to 16. PC-equivalent humanoid NPCs retain the player-character 1–8 scale. An exceptional score describes the creature's actual capabilities; it is not automatically a new sense, movement mode, or special ability.
+
+- **Checks and saves:** Roll the normal d8 against the full attribute. A natural 8 still fails that die, and a natural 1 still succeeds. Scores above 8 do not grant an automatic success, an extra success, or a reroll. They can absorb penalties to the die result that would cause a score of 8 to fail. Critical success and failure remain double natural 1s and double natural 8s.
+- **Derived values:** Use the full score in Strength-based carrying and lifting, Constitution-based HP, Agility-based initiative, and other formulas that use the attribute. Dexterity contributes its full value to ranged weapon damage, subject to the creature's weapon damage cap. Casting attributes contribute to Energy where the creature uses a magical trait with an Energy formula; they do not automatically add damage to weaves.
+- **Skills:** Attribute scores above 8 do not raise the maximum skill rank above 8. The monster exceptions allowing a skill to exceed its governing attribute still apply below that maximum.
+- **Capabilities:** High Intelligence, Wisdom, or Charisma can inform what the creature can understand, perceive, or communicate. List unusual senses, movement, or other exceptional capabilities explicitly; a high attribute alone does not grant them.
+
+Use scores above 8 where they describe the creature, not as a tier requirement. Check damage, HP, initiative, saves, and encounter value separately; a powerful attribute does not by itself establish the creature's tier.
+
 ### The 36-Point Baseline
-**Every creature starts from a pool of 36 attribute points**, the same as a player character who rolled average on 8d8. The old standard array of 32 points is no longer used for creatures.
+**The standard creature starts from a pool of 36 attribute points**, the same as a player character who rolled average on 8d8. The old standard array of 32 points is no longer used for creatures. For exceptional non-humanoids, use this as a benchmark rather than a hard budget: reallocate points or add what the creature needs without artificially lowering unrelated attributes. Check the resulting threat against the tier's benchmarks.
 
 The 36-point baseline applies to humanoids at every tier and to non-humanoid creatures at Tier 1 and above. **Non-humanoid minions below Tier 1** (vermin, motes, small beasts) use a reduced pool of **28 (Tier 1/8), 30 (Tier 1/4) or 34 (Tier 1/2)**, because 36 points cannot be spent sensibly on a rat (an Int 1 creature does not need Wis 8 and Luck 7). Their weakness still comes mainly from skill ranks, HP and damage.
 
@@ -418,7 +445,7 @@ An effective caster needs high Mastery in their primary energy, and a strong sup
 
 **Judge a build by its margin, not its success rate.** The attack pool of the benchmark table above, set against a PC defense of about Agility 8 + skill 5, is what makes a creature threatening. A 97% chance of "1+ success" means little when the defender is also rolling.
 
-**HP does not scale with tier.** HP stays low and flat; tier shows up as accuracy, defense, DR and abilities, exactly as it does for PCs.
+**HP multipliers do not scale with tier.** HP can rise with Constitution, including exceptional Constitution, but must still be checked against the encounter benchmarks. Tier also shows up as accuracy, defense, DR and abilities.
 
 ---
 
@@ -428,7 +455,9 @@ An effective caster needs high Mastery in their primary energy, and a strong sup
 
 **HP = Constitution × HP Multiplier**
 
-HP multipliers are **flat across tiers**. PC HP never grows with tier (Con × 8, 40-64 total), so creature HP must not either. Simulation showed that raising creature HP by only 50% over the benchmark, with offense unchanged, drops the party's win rate from about 98% to about 56% and doubles fight length.
+HP multipliers are **flat across tiers**. Use the creature's full Constitution, even above 8; do not cap Constitution for HP. For example, a Tough creature with Con 10 has 50 HP, and a Boss with Con 10 has 300 HP. PC HP does not grow automatically with tier (Con × 8, normally 40–64), so exceptional creature HP can substantially increase encounter difficulty. Simulation of the original benchmarks showed that raising creature HP by 50%, with offense unchanged, drops the party's win rate from about 98% to about 56% and doubles fight length; do not assume an extended-attribute creature remains a standard encounter at its original tier.
+
+Compare the resulting HP, DR, damage, action economy, and special abilities with a creature of the intended tier and role. Use a lower appropriate HP role, reduce other threat factors, increase its encounter value, or make it a boss if warranted. Do not silently cap Constitution or HP to make it fit; playtest the encounter and adjust its rating if it exceeds the intended 3–4 rounds.
 
 | Type | Multiplier | Tier 1 (Con 5) | Tier 3 (Con 6) | Tier 5 (Con 7) |
 |------|------------|----------------|----------------|----------------|
@@ -550,8 +579,8 @@ Creatures native to the Shadow Plane — the dark reflection of the prime materi
 
 #### Swarm
 **Swarm Body:** Can occupy other creatures' spaces. Moves through openings large enough for constituent creatures.
-**Swarm Resistance:** Halved damage from Slashing, Piercing, Bludgeoning. Full damage from fire, acid, thunder, and area-effect weaves.
-**Area Vulnerability:** Area effects covering the swarm's space deal full damage without a damage save.
+**Physical Damage Immunity:** No damage from single source Slashing, Piercing, Bludgeoning attacks. Full damage from fire, acid, thunder, and area-effect weaves.
+**Area Vulnerability:** Area effects covering the swarm's space deal full damage, but allow a saving throw.
 **Cannot be Grappled, Restrained, Tripped, or Disarmed.**
 **Reduced Damage (half HP):** Damage output halved when below half HP.
 **Condition Immunities:** Grappled, Restrained, Prone, Bleeding.
@@ -631,24 +660,6 @@ Brutes subtract 2-3 from the attack attribute. Skills can exceed attributes for 
 
 ---
 
-## Multiattack Ability
-
-### Multiattack Rules for Monsters
-
-**Multiattack [Combat]**
-- **Cost:** 1 [Combat] action
-- **Effect:** Make multiple specified attacks as part of a single action
-- **Shared Attribute Roll:** Roll the governing attribute once, apply to all attacks. Roll skill die separately for each attack.
-- **No Multiple Action Penalty** between the attacks within the Multiattack — it counts as ONE [Combat] action
-- **Frequency:** Once per turn. Cannot be combined with additional [Combat] actions to make more Multiattacks.
-- **Movement:** Can move before or after Multiattack, but not between individual attacks within the Multiattack.
-
-### Multiattack and Additional Actions
-
-If a monster uses Multiattack as its first [Combat] action, subsequent [Combat] actions apply the standard Multiple Action Penalty.
-
----
-
 ## Special Abilities & Powers
 
 ### Recharge Mechanics (Using d8)
@@ -660,6 +671,45 @@ Some abilities recharge during combat by rolling 1d8 at the start of the creatur
 **Recharge 5-8:** Recharges on 5, 6, 7, or 8. Moderate abilities (young dragon breath).
 
 Limited Uses: "3/day" resets after long rest. "1/day" resets after long rest. "Recharge after short rest" returns after 10 minutes.
+
+### Reusable Creature Abilities
+
+Use these shared definitions in creature entries. List the ability name and only its creature-specific parameter values; do not repeat the definition or hard-code the creature's name. If an ability has a materially different effect, describe that exception rather than implying it uses the standard version.
+
+- **Action Points (3):** At the end of another creature's turn, spend 1 point to Move up to half speed, Attack without Multiple Action Penalty, or Detect; spend 2 points to use a Special Ability or 3 points to cast a Weave. Regain all 3 at the start of this creature's turn. It cannot spend points during its own turn.
+- **Resilient Defense (X/day):** When the creature fails a saving throw, it may choose to succeed instead, up to {uses} times per day.
+- **Powerful Build:** Count as one size category larger for carrying, pushing, dragging, and lifting limits. All encumbrance thresholds increase by 50%. See `30-encumberance.md`.
+- **Keen Smell:** Scent-based Perception checks have Fortune.
+- **Blood Scent:** Perception checks to locate a creature that has taken damage in the water have Fortune.
+- **Pack Tactics:** When the creature attacks a target with one of its allies within 5 feet, subtract 1 from both attack dice.
+- **Momentum Defense:** If the creature has moved at least half its fly speed this turn, attacks against it add 1 to both attack dice.
+- **Storm Body:** Grapple attempts against the creature add 1 to both dice. If grappled, it makes a Fortitude [Easy] save at the start of its turn to break free automatically.
+- **Heat Aura:** At the start of each creature's turn, it takes {damage} fire damage if it is within {radius}, with DR halved.
+- **Wind Aura:** Ranged attacks passing within {radius} add 1 to one attack die chosen by the attacker.
+- **Illumination:** The creature continuously sheds {description}.
+- **Ice Stride:** The creature moves across ice and snow at full speed. It leaves a frost trail; surfaces within 5 feet of its path become Difficult Terrain for 1 minute.
+- **Permafrost:** Ground within {radius} where the creature has stood for at least 1 round becomes frozen and Difficult Terrain. A creature moving across it must succeed at an Acrobatics [Easy] check or fall Prone.
+- **Earth Bond:** While standing on natural earth or stone, the creature regains {healing} HP at the start of its turn. This healing is suppressed if it took magical damage this round.
+- **Stone Grip:** Creatures Grappled by the creature add {escape_bonus} to both dice on Athletics, Acrobatics, and Might checks to escape.
+- **Smoldering Wounds:** When the creature applies the Ignited or Burning condition, the target cannot remove it by normal means for 1 round. Magical healing still removes the condition.
+- **Continual Radiance:** The creature sheds bright light within {radius} and dim light for an equal additional radius. It cannot suppress this light voluntarily.
+- **Continual Radiance (sunlight):** The creature sheds bright light within {radius} and dim light for an equal additional radius. It cannot suppress this light voluntarily. This light acts as sunlight and suppresses all magical darkness.
+- **Life Drain Aura:** At the start of each turn, creatures within {radius} that are not Shadow creatures lose {loss} HP from their maximum HP. This loss persists until a long rest; a creature whose maximum HP reaches 0 this way dies.
+- **Immunity Sharing:** The summoner and up to {allies} designated allies gain immunity to {damage} while within {radius}.
+- **Protective Aura:** Allies within {radius} gain +{dr} DR against all damage. This aura is always active.
+- **Protective Aura (fortune):** Allies within {radius} gain +{dr} DR against all damage and have Fortune on all saves within the aura. This aura is always active.
+- **Hold Breath:** The creature can hold its breath for a number of minutes equal to its Constitution score. In combat, this extends to a number of rounds equal to Con × 8 before it must surface.
+- **Phase Walk:** Once per round, the creature can move through one solid object up to {thickness} as part of its movement. It must end its movement in a legal, unoccupied space with a solid floor.
+- **Immunity to Non-Magical Weapons:** Nonmagical weapon attacks deal no damage to the creature.
+- **Maelstrom:** As 2 [Combat] actions, the creature creates a 40-foot diameter vortex of pressurized water. Creatures in range make Athletics or Acrobatics [Hard] checks or are dragged 20 feet toward the center and knocked Prone. Creatures reaching the center are Grappled and take {damage} cold damage per round. Creatures starting their turn in range check again. Designated allies are immune. The vortex lasts 1 minute.
+- **Seismic Authority (1/day) [Combat]:** Striking the ground creates a 60-foot diameter seismic event. All non-designated creatures on natural ground make Fortitude [Hard] saves. On failure, they take 32 damage and become Prone and Restrained for 1 minute; an ally must spend 2 [Interact] actions to dig them out, or they can escape with a Might/Acrobatics [Hard] check as a full [Combat] action. On 1 success, they take 16 damage and become Prone only.
+- **Continental Tremor (1/day) [Combat]:** As 2 [Combat] actions, the creature releases the earth's force in an 80-foot diameter. Every non-designated creature on natural ground makes a Fortitude [Hard] save. Margin 1: 10 damage only. Margin 2: 10 damage, DR halved (round up), and Prone. Margin 3: 10 bludgeoning damage, DR halved (round up), and Restrained for 1 hour; excavation is required to escape.
+- **Immovable (standard):** Nonmagical forced movement cannot knock the creature Prone. Shoves automatically fail unless the attacker wins an opposed Strength + Athletics [Hard] check.
+- **Immovable (magical):** The caster must win an opposed check against the creature's Strength + Might [Hard] to move it magically.
+- **Immovable (magical; nonmagical movement impossible):** Nonmagical forced movement is impossible. The caster must win an opposed check against the creature's Strength + Might [Hard] to move it magically.
+- **Immovable (shove/magic):** Nonmagical forced movement cannot knock the creature Prone. Shoves and magical movement fail unless the attacker wins an opposed Strength + Might [Hard] check.
+- **Immovable (absolute):** The creature cannot be knocked Prone or moved.
+- **Swarm Traits:** A swarm occupies a 5 × 5 ft space, can share spaces with other creatures and move through openings large enough for its constituents, takes no damage from single-target physical attacks, takes full damage from area effects with saves still applying, cannot be Grappled, Restrained, Prone, or Bleeding, deals half damage at or below half HP, and makes attacks as opposed Reflex saves.
 
 ### Regeneration
 
@@ -713,7 +763,7 @@ Some powerful monsters (typically Threat 4+) have **Action Points** representing
 
 A lone creature of the party's tier is worth about one quarter of the party (see Tier Rating System). To run a **solo or boss encounter**, apply the Boss template:
 
-- **HP = Con × 30** (instead of Con × 4). Simulation showed that matching a party's action economy with HP alone needs far more HP and produces fights of 12+ rounds. HP × 30 plus Action Points gives roughly 5-6 rounds and about 35-40% party HP lost against the Reference PC.
+- **HP = Con × 30** (instead of Con × 4), using full Constitution. Simulation at the original Constitution benchmarks showed that HP × 30 plus Action Points gives roughly 5–6 rounds and about 35–40% party HP lost against the Reference PC. Bosses with exceptional Constitution need separate playtesting; do not assume the same result.
 - **3 Action Points**, available at every tier (not only Tier 4+), spent at the end of other creatures' turns. Attacks made with Action Points do not take the Multiple Action Penalty.
 - **Resilient Defense** at the rates above.
 - **Save-based effects** may use 1.5× the failed-save values in the Damage Caps table.
@@ -812,17 +862,14 @@ Immune to mind-affecting effects (charm, fear, sleep) in most cases — note exc
 **Attacks:**
 - **[Attack Name] [Combat]:** [Melee/Ranged] attack ([Attribute + Skill] vs [target])
   - Reach: X ft
-  - Margin 1: X damage [type] (weapon + attribute)
-  - Margin 2: X damage [type], DR halved (round up)
-  - Margin 3: X damage [type], DR halved (round up), plus [condition]
+  - Melee or short-range ranged: Margin 1 uses full DR; Margin 2+ halves DR; short-range Margin 3+ may also apply a condition.
+  - Medium/long-range ranged: Margin 1 misses; Margin 2 uses full DR; Margin 3+ halves DR.
+  - Long range: Add 1 to both attack dice; omit if no third increment is listed.
   - [Special effects if any]
 
-**Multiattack (if applicable):**
-- Specify attacks included
-- Shared Attribute Roll: roll [Attribute] once, apply to all attacks
-
 **Special Abilities:**
-- **[Ability Name] ([Recharge/Limited]):** Description and mechanical effect
+- **[Shared Ability] ([parameters]):** List only creature-specific parameter values; use the shared definition.
+- **[Unique Ability] ([Recharge/Limited]):** Include its full mechanical effect.
 
 **Creature Type Traits:**
 - [List applicable keyword traits from the Creature Type Keywords section]
@@ -836,8 +883,12 @@ Immune to mind-affecting effects (charm, fear, sleep) in most cases — note exc
 **Resilient Defense (if applicable):**
 - X/day
 
+**Description:** [The creature's physical appearance]
+
 **Tactics:** [How the creature fights, how it uses its abilities, when it retreats or escalates]
 ```
+
+Keep Description focused on visible physical features, such as the creature's form, build, coloring, texture, and distinctive markings. Put combat behavior, ability use, target selection, and retreat decisions in Tactics.
 
 ---
 
@@ -876,7 +927,7 @@ Immune to mind-affecting effects (charm, fear, sleep) in most cases — note exc
 **Method 2 — Quick Rule of Thumb:** Convert attribute, then divide the 5e attack bonus by 2 (round as needed) for approximate skill rank. Adjust up for primary skills, down for secondary.
 
 #### 3. HP (5e → d8)
-Do not convert 5e HP. Set HP from Constitution × the flat multiplier in the Hit Point Calculation Tables (×3 Fragile, ×4 Standard, ×5 Tough, ×6 Massive, ×30 Boss). 5e hit point totals are far too high for this system.
+Do not convert 5e HP. Set HP from full Constitution × the flat multiplier in the Hit Point Calculation Tables (×3 Fragile, ×4 Standard, ×5 Tough, ×6 Massive, ×30 Boss). For a non-humanoid with exceptional capabilities, assign a suitable score from 9–16 rather than treating the conversion table as a ceiling. Reassess encounter difficulty after increasing Constitution. 5e hit point totals are far too high for this system.
 
 #### 4. AC → DR
 
@@ -892,7 +943,7 @@ Do not convert 5e HP. Set HP from Constitution × the flat multiplier in the Hit
 | 24+ | 7-8 |
 
 #### 5. Damage (5e → d8)
-Use d8 weapon damage tables with size modifiers applied, then add the damage attribute on any hit (Margin 1). Do not convert 5e average damage directly: clamp the result to the Max Single Hit and Save-Based Effect values in the Damage Caps table for the creature's tier.
+Use d8 weapon damage tables with size modifiers applied, then add the damage attribute on any hit (Margin 1). Do not convert 5e average damage directly. Use the Max Single Hit and Save-Based Effect values in the Damage Caps table; extended-attribute creatures apply their weapon cap during play as described above.
 
 #### 6. Save DCs (5e → d8)
 
@@ -907,7 +958,6 @@ Use d8 weapon damage tables with size modifiers applied, then add the damage att
 #### 7. Special Abilities
 - 5e Advantage/Disadvantage → Fortune/Misfortune
 - 5e Proficiency bonus → approximate d8 skill rank (roughly half)
-- 5e Multiattack → d8 Multiattack with Shared Attribute Roll
 - 5e Legendary Actions → d8 Action Points
 - 5e Legendary Resistance → d8 Resilient Defense
 
@@ -955,11 +1005,11 @@ Remember to account for the size modifier when setting skill ranks. A Large crea
 - [ ] Attack difficulty modifiers noted for expected combat scenarios (creature vs likely PC sizes)
 - [ ] Natural weapon damage pulled from correct size row and weight category
 - [ ] Equipment weapons noted as correct size; grip and damage modifier applied if non-native size
-- [ ] Attribute pool totals 36 (plus tier raises), Luck at least 5
-- [ ] Attack attribute, attack skill and damage attribute match the tier benchmark and role
+- [ ] Attributes reflect the creature; standard pool follows the tier benchmark, exceptional scores are 9–16, and Luck is at least 5
+- [ ] Attack attribute, attack skill and damage attribute are checked against the tier benchmark and role
 - [ ] Skill ranks within the allowed excess over governing attribute
 - [ ] HP calculated from Con × flat multiplier (×3 / ×4 / ×5 / ×6, or ×30 Boss)
-- [ ] Single-hit damage (weapon + attribute) within the Max Single Hit cap for the tier
+- [ ] Extended-attribute weapon cap and capped damage listed; other single-hit damage within the tier's Max Single Hit
 - [ ] Save-based and aura damage within the Save-Based Effect cap for the tier
 - [ ] Creature type traits listed
 - [ ] Resistances, immunities, and vulnerabilities specified

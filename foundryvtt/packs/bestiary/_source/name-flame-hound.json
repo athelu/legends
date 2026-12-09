@@ -5,7 +5,7 @@
   "img": "icons/svg/mystery-man.svg",
   "system": {
     "biography": {
-      "value": "<p>Flame Hounds are hunters. They circle prey, use Blazing Pounce when the angle is right, and pursue routed enemies without needing instruction to do so. Against a single target they are relentless; a Summoner who calls one to chase something down and keep it occupied will find it performs that task until one of them stops burning. A Cooperative Flame Hound guarding a location patrols intelligently, using its Keen Smell to detect approach before anything is visible.</p>"
+      "value": "<p>A lean hound-shaped creature of fire, with a bright muzzle, ember-bright eyes, and a streaming tail of flame.</p>"
     },
     "visibility": {
       "concealed": false,
@@ -70,30 +70,30 @@
       "value": 0.25
     },
     "skills": {
+      "arcane": 0,
+      "religion": 0,
       "persuasion": 0,
-      "athletics": 0,
-      "perception": 3,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
+      "stealth": 2,
       "intimidate": 0,
+      "wilderness": 0,
+      "deception": 0,
+      "writing": 0,
+      "language": 0,
+      "history": 0,
       "thievery": 0,
+      "perception": 3,
+      "rangedCombat": 0,
+      "acrobatics": 0,
+      "devices": 0,
       "perform": 0,
       "empathy": 0,
-      "arcane": 0,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 0,
-      "religion": 0,
-      "rangedCombat": 0,
       "investigate": 0,
+      "medicine": 0,
+      "athletics": 0,
       "society": 0,
+      "might": 0,
       "meleeCombat": 1,
-      "acrobatics": 0,
-      "stealth": 2
+      "craft": 0
     },
     "size": "medium",
     "speed": {
@@ -111,35 +111,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 60 ft, Keen Smell (Fortune on scent-based Perception)",
-    "tactics": "Flame Hounds open with Blazing Pounce when it's available, then use their speed to stay adjacent and maintain fire aura pressure. They track by scent and pursue fleeing targets without instruction.",
+    "tactics": "Flame Hounds open with Blazing Pounce when it's available, then use their speed to stay adjacent and maintain fire aura pressure. They track by scent and pursue fleeing targets without instruction.\n\n\nFlame Hounds are hunters. They circle prey, use Blazing Pounce when the angle is right, and pursue routed enemies without needing instruction to do so. Against a single target they are relentless; a Summoner who calls one to chase something down and keep it occupied will find it performs that task until one of them stops burning. A Cooperative Flame Hound guarding a location patrols intelligently, using its Keen Smell to detect approach before anything is visible.",
     "attacksNotes": "<p>Bite [Combat]: Melee attack (Agil 6 + Melee Combat 1), Reach: 5 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 6 damage (3 + 3 Str) + 2 fire damage.</li>\n<li><strong>Margin 2:</strong> 6 damage, DR halved (round up) + 2 fire damage.</li>\n<li><strong>Margin 3:</strong> 6 damage, DR halved (round up) + 2 fire damage; target gains Singed condition.</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Blazing Pounce (Recharge 5-8): If the Flame Hound moves at least 20 feet and hits with its Bite on the same turn, target makes a Fortitude [Easy] save or gains the Ignited condition. Fire Aura: Creatures that hit the Flame Hound with a melee attack take 2 fire damage.</p>",
+    "specialAbilitiesNotes": "<p><strong>Blazing Pounce (Recharge 5-8)</strong>: If the Flame Hound moves at least 20 feet and hits with its Bite on the same turn, target makes a Fortitude [Easy] save or gains the Ignited condition. <strong>Fire Aura</strong>: Creatures that hit the Flame Hound with a melee attack take 2 fire damage.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "energyPool": {
         "value": 0,

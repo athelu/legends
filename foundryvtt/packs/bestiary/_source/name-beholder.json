@@ -29,7 +29,7 @@
         "label": "Constitution"
       },
       "agility": {
-        "value": 2,
+        "value": 5,
         "label": "Agility"
       },
       "dexterity": {
@@ -70,30 +70,30 @@
       "value": 5.0
     },
     "skills": {
+      "arcane": 7,
+      "religion": 0,
       "persuasion": 0,
-      "athletics": 0,
-      "perception": 8,
-      "history": 0,
-      "devices": 0,
-      "language": 0,
-      "wilderness": 0,
+      "stealth": 0,
       "intimidate": 0,
+      "wilderness": 0,
+      "deception": 0,
+      "writing": 0,
+      "language": 0,
+      "history": 0,
       "thievery": 0,
+      "perception": 8,
+      "rangedCombat": 6,
+      "acrobatics": 0,
+      "devices": 0,
       "perform": 0,
       "empathy": 0,
-      "arcane": 7,
-      "writing": 0,
-      "medicine": 0,
-      "might": 0,
-      "craft": 0,
-      "deception": 0,
-      "religion": 0,
-      "rangedCombat": 6,
       "investigate": 0,
+      "medicine": 0,
+      "athletics": 0,
       "society": 0,
+      "might": 0,
       "meleeCombat": 7,
-      "acrobatics": 0,
-      "stealth": 0
+      "craft": 0
     },
     "size": "large",
     "speed": {
@@ -111,35 +111,33 @@
       "conditions": []
     },
     "resistances": [],
-    "languages": [
-      "common"
-    ],
+    "languages": [],
     "sensesNotes": "Darkvision 120 ft, Truesight 120 ft",
     "tactics": "The Beholder positions its Antimagic Cone toward spellcasters and fires Eye Rays at everyone else. It selects rays based on perceived threat: Disintegration for primary threats, Charm for creatures it would rather use than destroy, Slowing for fast-moving opponents, Fear for clustered groups. A Cooperative Beholder follows target priority and is one of the most devastatingly effective summoned allies possible, as long as the summoner does not rely on weaves themselves while the central eye is pointed their way.",
     "attacksNotes": "<p>Central Eye (Passive): The central eye projects a cone of antimagic 60 feet long. Creatures and objects in the cone cannot use or benefit from weaves. Magical effects in the cone are suppressed. The cone is directed by the Beholder's will. It cannot be aimed away from all of its eyestalks simultaneously. Eye Rays [Combat]: The Beholder uses 3 of its 8 eye rays per turn. Roll or select which rays fire. Range: 120 ft, Targeted: Charm Ray: Will [Easy] save. Failure: Charmed for 1 hour (or until harmed). Paralyzing Ray: Fortitude [Easy] save. Failure: Paralyzed for 1 minute. Fear Ray: Will [Easy] save. Failure: Frightened (Fleeing) for 1 minute. Slowing Ray: Will [Easy] save. Failure: Slowed (Major) for 1 minute. Enervation Ray: Fortitude [Easy] save. Failure: 28 Negative damage (Half DR) Telekinetic Ray: Fortitude [Easy] save. Failure: target is moved up to 30 feet in any direction. Sleep Ray: Will [Easy] save. Failure: Unconscious for 1 minute. Disintegration Ray: Fortitude [Hard] save. Failure: 40 Negative damage (Half DR). At 0 HP from this ray, target is disintegrated. Bite [Combat]: Melee attack (Agil 5 + Melee Combat 7), Reach: 5 ft</p>\n<ul>\n<li><strong>Margin 1:</strong>: 9 damage (6 + 3 Str)</li>\n<li><strong>Margin 2:</strong> 9 damage, DR halved (round up)</li>\n</ul>",
-    "specialAbilitiesNotes": "<p>Eye Wards: The Beholder's many eyes give it Fortune on all saves vs magic. It cannot be surprised while its eyes are open. Antimagic Cone: As above. This is always active and the Beholder uses it as a weapon. Resilient Defense (3/day): When the Beholder Fiend fails a saving throw, it may choose to succeed instead. Alien Paranoia: Beholders distrust other Beholders and have extremely idiosyncratic definitions of \"cooperation.\" A Summoner who achieves a Friendly Beholder result should understand that its Friendly disposition means it has decided the summoner is interesting and worth protecting, not that it necessarily agrees with the summoner's goals. It will pursue its own agenda in parallel unless its instructions are extremely specific. Action Points (3): Boss template. Spend at the end of any other creature's turn: Move (1, up to half speed), Attack (1, no Multiple Action Penalty), Detect (1), Special Ability (2). Regains all at the start of its own turn.</p>",
+    "specialAbilitiesNotes": "<p><strong>Eye Wards</strong>: The Beholder's many eyes give it Fortune on all saves vs magic. It cannot be surprised while its eyes are open. <strong>Antimagic Cone</strong>: As above. This is always active and the Beholder uses it as a weapon. <strong>Resilient Defense (3/day)</strong>: When the creature fails a saving throw, it may choose to succeed instead, up to 3 times per day. <strong>Alien Paranoia</strong>: Beholders distrust other Beholders and have extremely idiosyncratic definitions of \"cooperation.\" A Summoner who achieves a Friendly Beholder result should understand that its Friendly disposition means it has decided the summoner is interesting and worth protecting, not that it necessarily agrees with the summoner's goals. It will pursue its own agenda in parallel unless its instructions are extremely specific. <strong>Action Points (3)</strong>: At the end of another creature's turn, spend 1 point to Move up to half speed, Attack without Multiple Action Penalty, or Detect; spend 2 points to use a Special Ability or 3 points to cast a Weave. Regain all 3 at the start of this creature's turn. It cannot spend points during its own turn.</p>",
     "reactionsNotes": "",
     "weaves": {
       "castingStat": "",
       "potentials": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "mastery": {
-        "fire": 0,
-        "air": 0,
-        "earth": 0,
-        "negative": 0,
-        "space": 0,
-        "water": 0,
         "time": 0,
-        "positive": 0
+        "negative": 0,
+        "positive": 0,
+        "water": 0,
+        "earth": 0,
+        "space": 0,
+        "air": 0,
+        "fire": 0
       },
       "energyPool": {
         "value": 0,

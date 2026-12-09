@@ -120,13 +120,13 @@ Cold is a stacking condition and making a successful saving throw will reduce th
 
 ### Encumbered
 **Keyword:** [Hindered]
-**Effect:** If your effective carried weight exceeds Str × 10 lbs, your movement speed is reduced by 10 feet. Add 1 to both dice on Athletics and Acrobatics checks.
-**Recovery:** Reduce effective carried weight to Str × 10 lbs or below.
+**Effect:** If your effective carried weight exceeds Str × 12 lbs, your movement speed is reduced by 10 feet. Add 1 to both dice on Athletics and Acrobatics checks.
+**Recovery:** Reduce effective carried weight to Str × 12 lbs or below.
 
 ### Heavily Encumbered
 **Keyword:** [Hindered]
-**Effect:** If your effective carried weight exceeds Str × 15 lbs, your movement speed reduced by 20 feet (minimum 5 feet). Add 2 to both dice on Athletics and Acrobatics checks. Add 1 to both dice on all other Agility-based skill checks. Cannot use the Disengage action. Cannot Jump.
-**Recovery:** Reduce effective carried weight to Str × 15 lbs or below.
+**Effect:** If your effective carried weight exceeds Str × 18 lbs, your movement speed reduced by 20 feet (minimum 5 feet). Add 2 to both dice on Athletics and Acrobatics checks. Add 1 to both dice on all other Agility-based skill checks. Cannot use the Disengage action. Cannot Jump.
+**Recovery:** Reduce effective carried weight to Str × 18 lbs or below.
 
 ## Exhaustion Effects
 Exhaustion is a stacking condition and making a successful saving throw will reduce the level of the condition down the stack. 

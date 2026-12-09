@@ -22,6 +22,7 @@ export async function showRollDialog(options) {
     defaultApplyToSkill = true,
     defaultFortune = 0,
     defaultMisfortune = 0,
+    modifierNote = '',
   } = options;
 
   const markTraining = async () => {
@@ -51,6 +52,7 @@ export async function showRollDialog(options) {
         <div class="form-group">
           <label><strong>${attrLabel} ${attrValue} + ${skillLabel} ${skillValue}</strong></label>
         </div>
+        ${modifierNote ? `<div class="form-group"><strong>${modifierNote}</strong></div>` : ''}
         <div class="form-group">
           <label>Modifier:</label>
           <input type="text" name="modifier" value="${defaultModifier}" style="width: 60px; text-align: center;" placeholder="0"/>
@@ -492,14 +494,16 @@ async function rollD8CheckWithAssignedDice(options) {
     modifier = 0,
     applyToAttr = true,
     applyToSkill = true,
+    additionalAttrModifier = 0,
+    additionalSkillModifier = 0,
     fortune = 0,
     misfortune = 0,
     isSave = false
   } = options;
   
   // Apply modifiers based on checkboxes
-  const attrModifier = applyToAttr ? modifier : 0;
-  const skillModifier = applyToSkill ? modifier : 0;
+  const attrModifier = (applyToAttr ? modifier : 0) + additionalAttrModifier;
+  const skillModifier = (applyToSkill ? modifier : 0) + additionalSkillModifier;
   
   const modifiedAttrDie = attrDie + attrModifier;
   const modifiedSkillDie = skillDie + skillModifier;
@@ -545,6 +549,8 @@ if (criticalSuccess) {
     modifier: modifier,
     applyToAttr: applyToAttr,
     applyToSkill: applyToSkill,
+    additionalAttrModifier: additionalAttrModifier,
+    additionalSkillModifier: additionalSkillModifier,
     fortune: fortune,
     misfortune: misfortune,
     netFortune: fortune,
@@ -570,6 +576,8 @@ if (criticalSuccess) {
     modifier: modifier,
     applyToAttr: applyToAttr,
     applyToSkill: applyToSkill,
+    additionalAttrModifier: additionalAttrModifier,
+    additionalSkillModifier: additionalSkillModifier,
     fortune: fortune,
     misfortune: misfortune,
     netFortune: fortune,
@@ -625,6 +633,8 @@ export async function rollD8Check(options = {}) {
     fortune = 0,
     misfortune = 0,
     modifier = 0,
+    additionalAttrModifier = 0,
+    additionalSkillModifier = 0,
     isSave = false
   } = options;
   
@@ -666,8 +676,8 @@ export async function rollD8Check(options = {}) {
   const applyToAttr = options.applyToAttr !== undefined ? options.applyToAttr : true;
   const applyToSkill = options.applyToSkill !== undefined ? options.applyToSkill : true;
   
-  const attrModifier = applyToAttr ? modifier : 0;
-  const skillModifier = applyToSkill ? modifier : 0;
+  const attrModifier = (applyToAttr ? modifier : 0) + additionalAttrModifier;
+  const skillModifier = (applyToSkill ? modifier : 0) + additionalSkillModifier;
   
   const modifiedAttrDie = attrDie + attrModifier;
   const modifiedSkillDie = skillDie + skillModifier;
@@ -716,6 +726,8 @@ export async function rollD8Check(options = {}) {
     modifier: modifier,
     applyToAttr: applyToAttr,
     applyToSkill: applyToSkill,
+    additionalAttrModifier: additionalAttrModifier,
+    additionalSkillModifier: additionalSkillModifier,
     fortune: fortune,
     misfortune: misfortune,
     netFortune: netFortune,
@@ -743,6 +755,8 @@ export async function rollD8Check(options = {}) {
     modifier: modifier,
     applyToAttr: applyToAttr,
     applyToSkill: applyToSkill,
+    additionalAttrModifier: additionalAttrModifier,
+    additionalSkillModifier: additionalSkillModifier,
     fortune: fortune,
     misfortune: misfortune,
     netFortune: netFortune,
@@ -1172,7 +1186,9 @@ export async function rollTargetingCheck(options = {}) {
     isSave,
     discarded,
     applyToAttr = true,
-    applyToSkill = true
+    applyToSkill = true,
+    additionalAttrModifier = 0,
+    additionalSkillModifier = 0
   } = data;
   
   // Get actor - handle both full actor object and actorId
@@ -1185,8 +1201,8 @@ export async function rollTargetingCheck(options = {}) {
   const result = calculateSuccesses(data);
   const { successes, criticalSuccess, criticalFailure } = result;
   // Determine which modifier was applied to each die
-  const attrModifier = applyToAttr ? modifier : 0;
-  const skillModifier = applyToSkill ? modifier : 0;
+  const attrModifier = (applyToAttr ? modifier : 0) + additionalAttrModifier;
+  const skillModifier = (applyToSkill ? modifier : 0) + additionalSkillModifier;
   const modifiedAttrDie = currentAttrDie;
   const modifiedSkillDie = currentSkillDie;
 
@@ -1554,8 +1570,8 @@ export async function forceRerollAttackDie(messageId, target) {
   const rollData = message?.flags?.legends?.rollData;
   if (!rollData || (target !== 'attr' && target !== 'skill')) return null;
 
-  const attrModifier = rollData.applyToAttr ? rollData.modifier : 0;
-  const skillModifier = rollData.applyToSkill ? rollData.modifier : 0;
+  const attrModifier = (rollData.applyToAttr ? rollData.modifier : 0) + (rollData.additionalAttrModifier ?? 0);
+  const skillModifier = (rollData.applyToSkill ? rollData.modifier : 0) + (rollData.additionalSkillModifier ?? 0);
 
   const rerollRoll = new Roll('1d8');
   await rerollRoll.evaluate();
