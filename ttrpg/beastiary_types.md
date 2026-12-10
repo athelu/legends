@@ -1,6 +1,6 @@
 # Summoner Daemon Compendium
 
-The entries below cover all daemon categories accessible to the Summoner magical tradition, organized by daemon category and Threat Rating within each category. For full summoning mechanics, energy costs, disposition rules, and the Summoning Limit, see traits.md (Summoner) and magic_system.md.
+The entries below cover all daemon categories accessible to the Summoner magical tradition, organized by daemon category and Threat Rating within each category. For full summoning mechanics, energy costs, disposition rules, and the Summoning Limit, see 06-magical_traits.md (Summoner) and 18-magic_system.md.
 
 Cinder Mote
 Flame Lash
