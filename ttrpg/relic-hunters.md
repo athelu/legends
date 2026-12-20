@@ -339,6 +339,10 @@ same names use their own rules.
   the target's applicable DR by 2 for that attack, to a minimum of 0, before
   applying the margin's DR reduction. This does not apply to a versatile
   weapon wielded in two hands.
+- **Exploit Weakness:** Requires Agility 4 and Stealth or Thievery 4. Once
+  per round, when you hit with an attack, add your Dexterity to its damage
+  if an ally is within 5 feet of the target or you subtracted from either
+  attack die.
 - **Field Medic:** Once per patient per short rest, successful treatment
   with a healer's kit restores additional HP equal to your Medicine rank.
 - **Hard to Kill:** Subtract 1 from one die on stabilization saves.
@@ -348,15 +352,12 @@ same names use their own rules.
   from one die on your next ranged attack against it this turn.
 - **Mobile:** Once per turn, the first 5 feet of your movement out of an
   enemy's reach does not provoke an opportunity attack from that enemy.
-- **Ruin Reader:** When you study a First Men inscription, structure, or
-  object for an exploration turn, ask the GM what its apparent original
-  function was. The answer can be incomplete if evidence is missing.
+- **Quick Learner:** Requires Intelligence 4. Reduce the XP cost of
+  increasing a skill by an amount equal to that skill's current rank.
 - **Shield Trained:** When you use Shield Block to add DR, add 5 instead of 4.
-- **Skilled:** Raise one skill by one rank, subject to its attribute cap.
 - **Spell Student:** Requires Gifted. Learn two additional weaves from
   chapter 6.
-- **Sure Hands:** Subtract 1 from one die on checks to disable a trap or
-  pick a lock with appropriate tools.
+- **Sure Hands:** Subtract 1 from one die on device checks made with appropriate tools.
 - **Survivor:** When you lead travel through wilderness and have time to
   look for shelter, subtract 1 from one die on the group's travel check.
 - **Two-Weapon Fighting:** You can use the Two-Weapon Fighting Combat action
@@ -695,11 +696,11 @@ in the Two-Weapon Fighting action.
 ## Ranged attacks
 
 Roll Dexterity + Ranged Combat. Normally there is no opposing roll. A
-defender with a shield, cover, or concealment may make a Reflex save;
-subtract its successes from the attack successes. A shield can provide
-this save without consuming the reaction used for Ranged Defense. Make
-only one Reflex save per attack, even if several of these apply; see Cover
-below for the benefit of half cover.
+defender with a shield or cover may make a Reflex save and subtract its
+successes from the attack successes. A shield can provide this save without
+consuming the reaction used for Ranged Defense. Make only one Reflex save
+per attack, even if both apply; see Cover below for the benefit of half
+cover. Direct attacks against a Concealed target add 1 to both attack dice.
 
 Compare the remaining margin to the weapon's range increments:
 
@@ -718,8 +719,8 @@ damage + Dexterity. A successful weapon hit deals at least 1 damage.
 Cover is physical protection between a target and the source of an attack.
 The GM judges its degree from that direction; an attacker who moves around
 the obstacle may ignore it. Cover from one direction does not protect
-against attacks from another. Smoke, fog, and darkness are concealment,
-not physical cover.
+against attacks from another. Smoke, fog, and darkness are not physical
+cover; see Line of sight and light for their effects.
 
 | Cover | Example | Benefit |
 |---|---|---|
@@ -730,10 +731,10 @@ not physical cover.
 The Reflex save for cover does not use a reaction. Make a separate Reflex
 save against each eligible ranged weapon attack, even if several attacks
 target you in the same round. For each attack, roll only once, regardless
-of how many defenses you have from cover, a shield, and concealment. Apply
-the half-cover modifier to that save when applicable. Cover DR is added to
-other applicable DR before any halving for an attack's margin; it applies
-only when the melee attack crosses the obstacle.
+of whether both shield and cover allow a save. Apply the half-cover
+modifier to that save when applicable. Cover DR is added to other
+applicable DR before any halving for an attack's margin; it applies only
+when the melee attack crosses the obstacle.
 
 For a hostile single-target weave with a range beyond touch, partial or
 half cover allows a Reflex save even if the weave normally has no save.
@@ -769,6 +770,48 @@ Reflex save has one success, leaving attack margin 1. Behind half cover,
 subtract 1 from both save dice: both succeed, leaving margin 0. The hunter
 rolls only once even if also carrying a shield.
 
+## Line of sight and light
+
+You need line of sight to directly target a creature with an attack or a
+single-target weave. Line of sight is a clear path between any points in
+the spaces you and the target occupy. A solid obstacle or full cover
+blocks it. Concealment does not block line of sight. An area effect can
+target a location you can identify if its rules allow it.
+
+**Bright light** is the default when no lighting is specified. Normal
+daylight and the bright radius of a light source provide bright light.
+Vision works normally in bright light.
+
+**Dim light** includes twilight, moonlight, and the dim radius beyond a
+light source's bright radius. A creature in dim light is Concealed from
+observers without Low-Light Vision or Darkvision. Vision-based Perception
+checks by those observers add 1 to both dice. Low-Light Vision treats dim
+light as bright.
+
+**Darkness** is an area without light. A creature without Darkvision
+cannot see creatures in darkness; they are Hidden from that observer.
+Darkvision works in darkness within its range, with color reduced to
+black and white. Creatures unable to see in darkness automatically fail
+vision-based Perception checks and subtract 2 from initiative. A creature
+unable to see in darkness that moves there makes an Easy Acrobatics check.
+On a failure, treat all ground as difficult terrain; on a critical failure,
+also fall Prone.
+
+A light source provides bright light within its listed bright radius and
+dim light within any additional listed radius. In darkness, an observer
+with a clear line of sight can see a light source and its bearer up to
+four times the bright radius; this removes Hidden or Concealed caused by
+darkness from the bearer for that observer. The Light weave provides
+bright light within its listed radius; it has no additional effect unless
+its description says otherwise.
+
+Magical darkness, when an effect creates it, follows the rules for
+Darkness and blocks normal light. It reduces magical light of equal or
+lower Energy cost by one effect tier: enhanced becomes full, full becomes
+reduced, and reduced has no effect. Darkvision does not work within it
+unless the effect says otherwise. A light effect with a greater Energy
+cost dispels it.
+
 ## Hit points and dying
 
 Damage reduces current HP. When an attack first reduces a hunter to 0 HP,
@@ -797,10 +840,40 @@ It ends when magical healing raises you above 1 HP or an ally with Medicine
 4 or higher spends one action and scores 2 successes on a Medicine check.
 You cannot remove it from yourself with Medicine.
 
+## Death and resurrection
+
+When a character reaches the death threshold, they gain the Dead condition.
+Their pneuma can be recalled for 24 hours after death. After that, it has
+crossed into the outer planes and no mortal magic can return it. The body
+must remain intact enough to anchor the pneuma; disintegration, being
+consumed by fire, or other catastrophic destruction prevents the ritual.
+Death by divine judgment or Nevil's deliberate claim also places the pneuma
+beyond reach.
+
+The soul must be willing to return. The GM and player should consider the
+character's attachments, beliefs, and circumstances. An unwilling soul
+refuses; Recall Soul fails cleanly, and the caster knows the soul declined.
+
+After a successful return, maximum HP is permanently reduced by the
+character's Constitution rating immediately before any success-tier
+attribute loss. Future Constitution increases can offset this loss, but the
+scar remains in the fiction. For one week after returning, the character
+suffers **The Pale**: add 1 to both dice on saving throws, and add 1 to both
+dice on any roll where they spend Current Luck, before applying the normal
+Luck reduction.
+
+At the GM's discretion, the character may receive fragmented, narratively
+significant, nonmechanical visions or knowledge from their time beyond
+death. A character can return from death only once; their second death is
+final, except in legendary circumstances the GM agrees to make an exception
+for.
+
 ## Conditions
 
 Conditions last until their stated recovery or the effect causing them ends.
 Repeated applications do not stack unless stated.
+Exhaustion has levels; apply only the highest current level. A long rest
+reduces Exhaustion by one level.
 
 - **Bleeding:** Take 2 damage per stack at the end of each turn. An adjacent
   ally, or the patient with Medicine 3+, can spend one action on a Medicine
@@ -808,8 +881,28 @@ Repeated applications do not stack unless stated.
   all stacks.
 - **Blinded:** You cannot see. Vision-based tasks are impossible, attacks
   against you have Fortune, and your attacks have Misfortune.
+- **Concealed:** Your location is known, but you are difficult to see
+  clearly. A direct attack against you adds 1 to both attack dice. This
+  does not modify the shared targeting roll for an area weave. It lasts as
+  long as the obscuring condition persists.
+- **Dead:** You are deceased and cannot be affected by normal healing.
+  Recall Soul or special circumstances are required to return you.
+- **Exhaustion:**
+  - **Level 1 (Fatigued):** Add 1 to the attribute die on skill checks.
+    You cannot recover HP from a short rest.
+  - **Level 2 (Exhausted):** Add 2 to the attribute die on skill checks,
+    halve your movement speed, and gain no short-rest benefits.
+  - **Level 3 (Severely Exhausted):** Add 2 to both dice on all rolls,
+    halve your movement speed, take only two actions per turn, and gain no
+    short-rest benefits.
 - **Frightened:** Add 1 to both dice on checks while the source of fear is
   present. At the end of each turn, make a Will save; 1 success ends it.
+- **Hidden:** Your location is unknown to an observer, who cannot directly
+  target you with attacks or single-target weaves. An area effect can
+  target your known or guessed location. You have Fortune on your first
+  Combat action; making that action ends Hidden after it resolves. A
+  suitable Perception check can reveal your location to an observer; Hidden
+  ends for that observer, and you are Concealed if you remain unseen.
 - **Prone:** Melee attacks against you subtract 1 from both dice; ranged
   weapon attacks against you have Misfortune. You also gain the ranged
   cover benefits described above. Your melee attacks have Misfortune.
@@ -862,7 +955,7 @@ specialist's tools. A purchase includes its ordinary container or sheath.
 
 Damage is a fixed number, not a die roll. A one-handed weapon leaves the
 other hand available. Two-handed weapons require both hands. Versatile
-weapons add 1 damage when wielded in two hands. Finesse permits Agility
+weapons add 2 damage when wielded in two hands. Finesse permits Agility
 instead of Strength for melee damage. Light melee weapons can be used in
 the off hand for the Two-Weapon Fighting action; other one-handed melee
 weapons can be wielded in the main hand.
@@ -912,8 +1005,8 @@ the shield reactions in chapter 4.
 |---|---:|---|
 | Rope, 50 feet | 2 gp | Climbing, hauling, securing |
 | Crowbar | 2 gp | Leverage for doors and crates |
-| Torch, one | 1 sp | Light for one hour |
-| Lantern and oil, one hour | 3 gp | Shielded portable light |
+| Torch, one | 1 sp | Bright 20 ft; dim for another 20 ft; one hour |
+| Lantern and oil, one hour | 3 gp | Shielded; bright 15 ft, dim for another 15 ft |
 | Rations, one day | 5 sp | Food for one person |
 | Waterskin | 5 sp | One day's water in mild conditions |
 | Healer's kit | 5 gp | Bandages and supplies for treatment |
@@ -930,8 +1023,7 @@ in the fiction; replenish it in a settlement for 1 gp.
 
 ## Magic items
 
-The following binding and slot rules use the existing Legends magic item
-framework. Individual items say whether they require binding, how they
+Individual items say whether they require a slot, binding, how they
 activate, their charges, and when they recharge.
 
 Worn items occupy head, eyes, neck, shoulders, chest, wrists, hands, waist,
@@ -953,13 +1045,6 @@ used by anyone unless a particular item says otherwise; their activated
 effects normally generate two successes without a targeting roll. They
 still require charges and binding when stated.
 
-This game replaces an implement's named primary-energy Mastery with the
-user's single Magic Mastery. When adapting a Legends item, write out the
-effect, action, range, save, charges, and recharge in this game's terms
-before play; effects not defined here need GM adjudication, not an assumed
-conversion. Any item attack bonus and item-specific restrictions still
-apply.
-
 ### Sample discoveries
 
 These examples follow the slot, binding, and charge framework above.
@@ -967,9 +1052,7 @@ These examples follow the slot, binding, and charge framework above.
 **Ring of Fog Calling.** Ring; binding not required; 1 charge, recharges
 on a long rest. Spend one action and its charge to create a 40-foot-diameter
 fog centered on you for one minute or until strong wind disperses it.
-Creatures in the fog are concealed. Attacks against a concealed creature
-with ranged weapons permit it a Reflex save as described under ranged
-attacks.
+Creatures in the fog gain the Concealed condition.
 
 **Leystone.** Slotless curio; no binding or charges. While carried, it
 points toward the nearest ley line. It does not indicate distance or a safe
@@ -981,205 +1064,128 @@ action to target a creature within 30 feet with the Bind weave (chapter 6).
 If its final charge is spent, roll 1d8; on an 8 the wand crumbles after
 the effect resolves.
 
-**Archive Key.** Slotless curio; binding required; no charges. When held
-against a First Men archive lock, its markings glow if the key belongs to
-that lock. It does not open locks by itself. A Devices check on a matching
-lock subtracts 1 from one die.
-
 ---
 
 # 6. Magic
 
-Magic in Athelu is visible: violet light, symbols, and other signs accompany
-its use. Relic Hunters combines the eight energies into one Magic Potential
-and one Magic Mastery. This simpler procedure does not make the energies
-interchangeable under the full Legends rules.
+Magic and magical effects are visible to the naked eye. Magic produces a violet light, and symbols and other signs accompany its use. A magic user descibes how their particular magic manifests within the world and it can be unique to each weave they know. Magic requires a minimum of one free hand, or a held implement to use. There are no vocal or material componenets necessary to use magic, only hand motions. 
 
 ## Becoming Gifted
 
-The Gifted trait grants access to personal weaves. Choose Intelligence,
-Wisdom, or Charisma as your **casting attribute**. Use it to describe your
-practice of magic. The choice grants no other tradition-specific Legends
-features.
+The Gifted trait grants access to personal weaves. Choose Intelligence, Wisdom, or Charisma as your **casting attribute**. Use it to describe your practice of magic. Gifted characters start with **Magic Potential 4**, **Magic Mastery 3**.
+A Gifted character uses Magical Energy to preform personal weaves. The amount of energy the character has is calculated as follows:
+**Maximum Energy = 2 × Magic Potential + 8 × character Tier**.
+Magical Energy is restored to maximum on the completion of a long rest.
+A gifted characters Magic Potential and Magic Mastery can be improved with XP; Mastery cannot exceed Potential. When Potential rises, remember to increase the characters Maximum Energy. When obtaining a new Tier, remember to increase the characters Maximum Energy as well. Gifted characters learn four different weaves from the weave list during character creation..
 
-Start with **Magic Potential 4**, **Magic Mastery 3**, and **16 maximum
-Energy**. This uses the Relic Hunter formula: **maximum Energy =
-2 × Magic Potential + 8 × character Tier**. Because starting characters are
-Tier 1, their 4 Potential and Tier 1 total 16 maximum Energy. Current Energy
-starts full. Learn four different weaves from the list below. Potential and
-Mastery can be improved with XP; Mastery cannot exceed Potential. When
-Potential rises, increase maximum Energy by twice the increase and increase
-current Energy by the same amount. When Tier rises, increase maximum and
-current Energy by 8. Energy is restored to maximum on a long rest.
+## Weaving
 
-## Casting
+To cast a weave, a character chooses a known weave and a legal target. The weaves stated cost is deducted from the players Current Energy. A weave cannot be cast if the cost exceeds the characters Current Energy or Magic Potential. The characters spends the listed number of actions to cast the weave. Weaving counts as one Combat action for the multiple action penalty. A one-action weave does not provoke an opportunity attack; a two-action weave provokes one before it resolves.
+A weave that lists a ritual casting time instead requires uninterrupted
+time instead of actions and does not count as a Combat action. Pay its
+Energy before starting and make the casting check when the ritual completes.
+If interrupted, it fails; any paid Energy remains spent.
 
-Choose a known weave and a legal target. Pay its listed Energy cost before
-rolling; you cannot cast if the cost exceeds your Current Energy or Magic
-Potential. Spend its listed actions. The cast counts as one Combat action
-for the multiple action penalty. A one-action weave does not provoke an
-opportunity attack; a two-action weave provokes one before it resolves.
+Roll **casting attribute + Magic Mastery**. Add 1 to both dice for each Energy point the weave's cost exceeds your Magic Mastery. If applicable, apply the multiple action penalty and any other relevant modifiers. 
 
-Roll **casting attribute + Magic Mastery**. Add 1 to both dice for each
-Energy point the weave's cost exceeds your Mastery. Apply the multiple
-action penalty and any other relevant modifiers. There is no separate
-weaving roll or weaving-success bonus.
+If the weave calls for a save, the target rolls the save and subtracts its successes from yours. Otherwise, use your targeting successes directly. A willing target of a beneficial weave does not save, but you still make the targeting roll. Cover may also allow or improve a save against a hostile ranged or area weave, as described in chapter 4. Energy is spent even if the weave fails.
 
-If the weave calls for a save, the target rolls it and subtracts its
-successes from yours. Otherwise, use your targeting successes directly.
-A willing target of a beneficial weave does not save, but you still make
-the targeting roll. Cover may also allow or improve a save against a
-hostile ranged or area weave, as described in chapter 4. Energy is spent
-even if the weave fails.
+Apply the result: 0 successes or less has no effect; 1 success is reduced effect; 2 is full effect; 3 or more is enhanced effect. Each weave states the effects.
 
-Apply the result: 0 or less has no effect; 1 is reduced; 2 is full; 3 or
-more is enhanced. Each weave states the effects.
-
-For a two-action weave, if an opportunity attack incapacitates the caster,
-the weave fails and the paid Energy is lost. For area weaves, make one
-targeting roll and compare it separately with each affected creature's
-save. Determine each creature's cover from the effect's point of origin.
-The caster and allies in an area are affected unless the weave says otherwise.
-
-The weaves below are a bounded starting list, not automatic conversions of
-the full Legends weave catalog. Their costs include their listed range,
-duration, and area. Do not add effects, targets, range, or duration without
-a separate GM-approved design.
+For a two-action weave, if an opportunity attack incapacitates the caster, the weave fails and the paid Energy is lost. For area weaves, make one targeting roll and compare it separately with each affected creature's save. Determine each creature's cover from the effect's point of origin. The caster and allies in an area are affected unless the weave says otherwise.
 
 ## Weaves
 
-Each description gives **cost; actions; range; save**, followed by results.
-For every weave: 1 success is reduced, 2 successes are full, and 3 or more
-successes are enhanced. The exact result of each tier is listed below. For
-opposed saves, use net successes after subtracting the target's save.
-An effect with a duration ends early if the description says so or if it
-becomes impossible to maintain. A caster need not concentrate unless the
-weave says otherwise.
+Each description gives **cost; casting time; range; save**, followed by
+results. For every weave: 1 success is reduced, 2 successes are full, and
+3 or more successes are enhanced. The exact result of each tier is listed
+below. For opposed saves, use net successes after subtracting the target's
+save. An effect with a duration ends early if the description says so or
+if it becomes impossible to maintain.
 
 ### Light
 
-**1 Energy; 1 action; touch; no save.** Cause a willing creature or object
-to glow. **Reduced:** Light a 10-foot radius for 10 minutes. **Full:** Light
-a 20-foot radius for one hour. **Enhanced:** Light a 30-foot radius for one
-hour. The caster can dismiss it freely. It is visible violet magical light.
+**1 Energy; 1 action; touch; no save.** Cause a willing creature or object to glow. **Reduced:** Provide bright light in a 10-foot radius for 10 minutes. **Full:** Provide bright light in a 20-foot radius for one hour. **Enhanced:** Provide bright light in a 30-foot radius for one hour. The caster can dismiss it freely. It is visible violet magical light.
 
 ### Sense Magic
 
-**1 Energy; 1 action; self; no save.** **Reduced:** Detect whether active
-magic or a magical object is within 10 feet. **Full:** Increase that range
-to 30 feet. **Enhanced:** Also learn the location of each visible source
-within 30 feet. This does not identify an item or reveal magic behind a
-complete barrier.
+**1 Energy; 1 action; self; no save.** **Reduced:** Detect whether active magic or a magical object is within 10 feet. **Full:** Increase that range to 30 feet. **Enhanced:** Also learn the location of each visible source within 30 feet. This does not identify an item or reveal magic behind a complete barrier.
 
 ### Mending Touch
 
-**1 Energy; 1 action; touch; no save.** Restore HP. **Reduced:** Restore
-2 HP. **Full:** Restore 4 HP. **Enhanced:** Restore 6 HP. Magical healing
-removes all Bleeding stacks. This does not restore a missing limb or bring
-back the dead.
+**1 Energy; 1 action; touch; no save.** Restore HP. **Reduced:** Restore 2 HP. **Full:** Restore 4 HP. **Enhanced:** Restore 6 HP. Magical healing removes all Bleeding stacks. This does not restore a missing limb or bring back the dead.
 
 ### Spark
 
-**1 Energy; 1 action; 5 feet; no save.** Strike one target with visible
-magical force. **Reduced:** Deal 3 force damage. **Full:** Deal 6 force
-damage. **Enhanced:** Deal 9 force damage. Apply DR normally; unlike a weapon
-hit, damage can be reduced to 0.
+**1 Energy; 1 action; 5 feet; no save.** Strike one target with visible magical force. **Reduced:** Deal 3 force damage. **Full:** Deal 6 force damage. **Enhanced:** Deal 9 force damage. Apply DR normally; unlike a weapon hit, damage can be reduced to 0.
 
 ### Bolt
 
-**2 Energy; 2 actions; 60 feet; no save.** Send a visible bolt at one
-target. **Reduced:** Deal 4 force damage. **Full:** Deal 8 force damage.
-**Enhanced:** Deal 12 force damage. Apply DR normally. Cover can allow the
-target a Reflex save; full cover prevents direct targeting.
+**2 Energy; 2 actions; 60 feet; no save.** Send a visible bolt at one target. **Reduced:** Deal 4 force damage. **Full:** Deal 8 force damage. **Enhanced:** Deal 12 force damage. Apply DR normally. Cover can allow the target a Reflex save; full cover prevents direct targeting.
 
 ### Bind
 
-**2 Energy; 2 actions; 30 feet; Reflex.** Vines or bands grasp one
-creature. **Reduced:** It cannot move until the end of its next turn and
-can otherwise act normally. **Full:** It is Restrained for up to one minute.
-**Enhanced:** It is Restrained for up to one minute and adds 1 to both dice
-on its first escape attempt. The creature may attempt to escape using the
-Restrained condition's action.
+**2 Energy; 2 actions; 30 feet; Reflex.** Vines or bands grasp one creature. **Reduced:** Target cannot move until the end of its next turn and can otherwise act normally. **Full:** Tartet is Restrained for up to one minute. **Enhanced:** Target is Restrained for up to one minute and adds 1 to both dice on its first escape attempt. The creature may attempt to escape using the Restrained condition's action.
 
 ### Ward
 
-**2 Energy; 1 action; touch; no save.** Protect one willing creature.
-**Reduced:** It gains 2 universal DR. **Full:** It gains 4 universal DR.
-**Enhanced:** It gains 6 universal DR. The DR lasts against the next damaging
-attack or hazard within one minute. It adds to armor for that instance,
-then the ward ends.
+**2 Energy; 1 action; touch; no save.** Protect one willing creature. **Reduced:** It gains 2 universal DR. **Full:** It gains 4 universal DR. **Enhanced:** It gains 6 universal DR. The DR lasts against the next damaging attack or hazard within one minute. It adds to armor for that instance, then the ward ends.
 
 ### Reveal
 
-**2 Energy; 2 actions; touch; no save.** Study one object for magical
-properties. **Reduced:** Learn whether it is magical and whether it requires
-binding. **Full:** Also learn one activation method and its charge and
-recharge rules, if any. **Enhanced:** Also learn one known limitation or
-risk. This does not compel a hidden intelligence to reveal itself.
+**2 Energy; 2 actions; touch; no save.** Study one object for magical properties. **Reduced:** Learn whether it is magical and whether it requires binding. **Full:** Also learn one activation method and its charge and recharge rules, if any. **Enhanced:** Also learn one known limitation or risk. This does not compel a hidden intelligence to reveal itself.
 
 ### Quiet Step
 
-**2 Energy; 1 action; touch; no save.** One willing creature's footsteps
-make no ordinary sound. **Reduced:** The effect lasts one exploration turn.
-**Full:** The effect lasts one hour. **Enhanced:** The effect lasts one
-hour, and the creature subtracts 1 from one die on Stealth checks involving
-movement. The weave does not hide speech or make the creature invisible.
+**2 Energy; 1 action; touch; no save.** One willing creature's footsteps make no ordinary sound. **Reduced:** The effect lasts one exploration turn. **Full:** The effect lasts one hour. **Enhanced:** The effect lasts one hour, and the creature subtracts 1 from one die on Stealth checks involving movement. The weave does not hide speech or make the creature invisible.
 
 ### Unbar
 
-**3 Energy; 2 actions; touch; no save.** Manipulate one mundane lock or
-latch you can reach. **Reduced:** It opens but leaves a visible magical
-trace for one hour. **Full:** It opens. **Enhanced:** It opens and the
-caster learns whether it was mechanically trapped. It does not disarm a
-trap, bypass a barred door, or open a magical seal.
+**3 Energy; 2 actions; touch; no save.** Manipulate one mundane lock or latch you can reach. **Reduced:** It opens but leaves a visible magical trace for one hour. **Full:** It opens. **Enhanced:** It opens and disable a trap or seal applied to it.
 
 ### Passage
 
-**3 Energy; 2 actions; self; no save.** Move yourself to a visible,
-unoccupied space. **Reduced:** Travel up to 10 feet. **Full:** Travel up
-to 20 feet. **Enhanced:** Travel up to 30 feet. You must be able to fit at
-the destination. This is teleportation and does not provoke an opportunity
-attack from movement, though casting the two-action weave can provoke one.
+**3 Energy; 2 actions; self; no save.** Move yourself to a visible, unoccupied space. **Reduced:** Travel up to 10 feet. **Full:** Travel up to 20 feet. **Enhanced:** Travel up to 30 feet. You must be able to fit at the destination. This is teleportation and does not provoke an opportunity attack from movement, though casting the two-action weave can provoke one.
+
+### Recall Soul
+
+**8 Energy; 1-hour ritual; touch; no save.** Return the pneuma of a willing
+creature that died within the past 24 hours to its intact enough body. The
+ritual consumes rare materials worth at least 500 gp. It cannot return a
+creature whose soul is beyond reach under the Death and resurrection rules.
+On a successful casting, the creature returns at 1 HP, loses Dead and any
+death-state conditions, and gains Grievously Wounded. Set its Exhaustion to
+at least the level shown:
+
+| Casting successes | Result |
+|---:|---|
+| 0 | The creature remains dead. |
+| 1 | Exhaustion 3; permanently reduce one attribute by 1, to a minimum of 1. |
+| 2 | Exhaustion 2. |
+| 3+ | Exhaustion 1. |
+
+Apply the other consequences of a successful return in the Death and
+resurrection rules.
 
 ### Fireball
 
-**4 Energy; 2 actions; 60 feet; Reflex.** Fill a 10-foot-radius sphere
-centered on a visible point with violet flame. **Reduced:** 1 net success
-deals 4 fire damage. **Full:** 2 net successes deal 8 fire damage.
-**Enhanced:** 3 or more net successes deal 12 fire damage. Apply DR
-normally. Determine cover from the sphere's center and use the weave's
-Reflex save for cover as well. Unattended flammable objects may ignite.
+**4 Energy; 2 actions; 60 feet; Reflex.** Fill a 10-foot-radius sphere centered on a visible point with violet flame. **Reduced:** 1 net success deals 4 fire damage. **Full:** 2 net successes deal 8 fire damage. **Enhanced:** 3 or more net successes deal 12 fire damage. Apply DR normally. Determine cover from the sphere's center and use the weave's Reflex save for cover as well. Unattended flammable objects may ignite.
 
 ### Veil of Fog
 
-**3 Energy; 2 actions; 30 feet; no save.** Create fog centered on a visible
-point. **Reduced:** Fill a 10-foot-diameter area for one minute. **Full:**
-Fill a 40-foot-diameter area for one minute. **Enhanced:** Fill a
-40-foot-diameter area for one hour. Creatures within are concealed,
-allowing a Reflex save against ranged weapon attacks. Strong wind disperses
-it.
+**3 Energy; 2 actions; 30 feet; no save.** Create fog centered on a visible point. **Reduced:** Fill a 10-foot-diameter area for one minute. **Full:** Fill a 40-foot-diameter area for one minute. **Enhanced:** Fill a 40-foot-diameter area for one hour. Creatures within gain the Concealed condition. Strong wind disperses it.
 
 ### Steady Mind
 
-**2 Energy; 1 action; touch; no save.** Aid a willing creature.
-**Reduced:** Subtract 1 from one die on the target's next roll within one
-minute. **Full:** Subtract 1 from one die and end Frightened on the target.
-**Enhanced:** Apply the subtraction to both dice on the target's next roll
-and end Frightened. The roll may be an attack, save, skill check, or any
-other d8 roll.
+**2 Energy; 1 action; touch; no save.** Aid a willing creature. **Reduced:** Subtract 1 from one die on the target's next roll within one minute. **Full:** Subtract 1 from one die and end Frightened on the target. **Enhanced:** Apply the subtraction to both dice on the target's next roll and end Frightened. The roll may be an attack, save, skill check, or any other d8 roll.
 
 ### Mend Object
 
-**2 Energy; 2 actions; touch; no save.** Repair one broken mundane object
-whose pieces are present. **Reduced:** It is usable for one hour. **Full:**
-The repair is lasting. **Enhanced:** The repair is lasting and leaves no
-obvious seam. This cannot restore consumed material, magical properties, or
-a destroyed structure.
+**2 Energy; 2 actions; touch; no save.** Repair one broken mundane object whose pieces are present. **Reduced:** The object is mended but fragile with visible seams. **Full:** The object is fully restored. **Enhanced:** The object is restored even if up to 1/4 of it is missing. 
 
 ### Unweave
 
-**3 Energy; 2 actions; 30 feet; no save.** Attempt to end one visible,
-ongoing weave. **Reduced:** Suppress it until the start of your next turn.
+**3 Energy; 2 actions; 30 feet; no save.** Attempt to end one visible, ongoing weave. **Reduced:** Suppress it until the start of your next turn.
 **Full:** End it. **Enhanced:** End it. This does not permanently remove
 magic from an item or undo a completed instantaneous effect. An item's
 ongoing effect resumes after suppression if its duration has not expired.
@@ -3003,8 +3009,8 @@ It prefers to escape if injured and a clear route is available.
 base 6 piercing, 60/120/240 ft, reload 1 action.
 **Exit plan:** The broker carries a smoke pot that can be used once with
 one Activate action. It creates a 10-foot-diameter cloud centered on the
-broker for one round, concealing creatures inside. The broker usually
-uses the opportunity to retreat or negotiate.
+broker for one round; creatures inside gain the Concealed condition. The
+broker usually uses the opportunity to retreat or negotiate.
 
 ### Animated porter
 
@@ -3238,14 +3244,22 @@ always fails. Damage is weapon + Strength, full DR at margin 1, half DR at
 **Unarmed:** Base 4 bludgeoning + Strength; Unarmed Mastery raises the base
 to 6. Use normal melee attack and DR rules.
 
-**Ranged:** Dexterity + Ranged Combat; Reflex defense for shield, cover, or
-concealment. Short range hits at margin 1, medium and long at margin 2.
+**Ranged:** Dexterity + Ranged Combat; Reflex defense for shield or cover.
+Concealed targets add 1 to both attack dice. Short range hits at margin 1,
+medium and long at margin 2.
 Long range adds 1 to both dice. Damage is weapon + Dexterity.
 
 **Cover:** Partial grants a Reflex save against ranged weapons and hostile
 ranged or area weaves. Half also subtracts 1 from both save dice. Full
 prevents direct targeting; against an area weave, measure cover from its
 origin. Use one Reflex save, even when the weave already calls for one.
+
+**Visibility:** Bright light is the default. Dim light makes creatures
+Concealed to observers without Low-Light Vision or Darkvision. In darkness,
+creatures are Hidden from observers without Darkvision; vision-based
+Perception checks automatically fail, initiative is reduced by 2, and
+moving requires an Easy Acrobatics check. Direct attacks against Concealed
+targets add 1 to both attack dice.
 
 **Magic:** Pay Energy, then roll casting attribute + Magic Mastery once.
 Add 1 to both dice per Energy spent above Mastery. Subtract saves where
